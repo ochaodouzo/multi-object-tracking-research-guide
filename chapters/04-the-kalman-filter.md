@@ -380,4 +380,4 @@ assert(norm(ref.StateCovariance - lab.hand.P(:, :, 1), inf) < 1e-12)
 
 **Next question.** A sensor may report the distance and direction to a cyclist. How do we predict that reading when the state contains Cartesian coordinates and the measurement function is nonlinear?
 
-[Previous · The Alpha-Beta Filter](03-the-alpha-beta-filter.md) · [Back to the guide](../README.md) · [Study resources](../resources/README.md)
+[Previous · The Alpha-Beta Filter](03-the-alpha-beta-filter.md) · [Next · The Extended Kalman Filter](05-the-extended-kalman-filter.md) · [Back to the guide](../README.md) · [Study resources](../resources/README.md)

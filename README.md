@@ -40,6 +40,12 @@ We derive the Kalman gain and show how the filter updates the state and its erro
 
 [Run the MATLAB experiments](examples/ch04_kalman_filter.m) · [Three figures in one PDF](assets/ch04-kalman-filter.pdf)
 
+### [Chapter 5 · The Extended Kalman Filter](chapters/05-the-extended-kalman-filter.md)
+
+We derive the extended Kalman filter (EKF) and explain how Jacobians propagate uncertainty through nonlinear models. MATLAB experiments show how to handle angular measurements and check whether the filter's error ellipses match the observed errors.
+
+[Run the MATLAB experiments](examples/ch05_extended_kalman_filter.m) · [Three figures in one PDF](assets/ch05-extended-kalman-filter.pdf)
+
 ## Optional reading
 
 [Study resources](resources/README.md) · [Two possible assignments](chapters/02-learning-roadmap.md) · [Reading a tracking paper](chapters/03-reading-a-tracking-paper.md) · [Paper reading template](templates/paper-reading-template.md)
