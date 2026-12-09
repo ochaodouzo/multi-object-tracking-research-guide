@@ -6,7 +6,9 @@ At 2 s, the sensor reports **1.6 m**. In [Chapter 2](02-fundamentals-of-tracking
 
 We will use the same gap to correct both estimates. Then we will see what happens when the sensor makes a mistake.
 
-[Run the experiment](#35-what-does-a-larger-beta-cost) · [One MATLAB step](../examples/ch03_ab_step.m) · [Three figures in one vector PDF](../assets/ch03-alpha-beta.pdf)
+[![The alpha-beta filter uses one position innovation to correct both position and velocity with fixed gains.](../assets/diagrams/ch03-alpha-beta-filter.png)](../assets/diagrams/ch03-alpha-beta-filter.pdf)
+
+[Diagram (PDF)](../assets/diagrams/ch03-alpha-beta-filter.pdf) · [Run the experiment](#35-what-does-a-larger-beta-cost) · [One MATLAB step](../examples/ch03_ab_step.m) · [Three figures in one vector PDF](../assets/ch03-alpha-beta.pdf)
 
 ## 3.1 What does one report tell us?
 

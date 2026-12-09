@@ -2,7 +2,9 @@
 
 We derive the Kalman gain from the uncertainty in a prediction and a measurement. We then use it to update position, velocity and their error covariance. MATLAB experiments show how the filter handles missing reports and how to check its uncertainty estimates against actual errors.
 
-[One MATLAB step](../examples/ch04_kf_step.m) · [Run the experiments](#46-what-happens-when-reports-stop) · [Three figures in one vector PDF](../assets/ch04-kalman-filter.pdf)
+[![The Kalman filter computes its gain from uncertainty. If no report arrives, the predicted state and covariance pass through unchanged.](../assets/diagrams/ch04-kalman-filter.png)](../assets/diagrams/ch04-kalman-filter.pdf)
+
+[Diagram (PDF)](../assets/diagrams/ch04-kalman-filter.pdf) · [One MATLAB step](../examples/ch04_kf_step.m) · [Run the experiments](#46-what-happens-when-reports-stop) · [Three figures in one vector PDF](../assets/ch04-kalman-filter.pdf)
 
 ## 4.1 From fixed gains to a calculated gain
 

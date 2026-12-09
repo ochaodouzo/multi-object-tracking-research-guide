@@ -2,7 +2,9 @@
 
 We derive the probabilistic data association filter (PDAF) for one established track in clutter. We calculate the probability that each report came from the tracked object. We then show how uncertainty about the source affects both the state and its covariance. Four MATLAB experiments compare association decisions, tracking errors and track loss.
 
-[One PDAF step](../examples/ch08_pdaf_step.m) · [Run the experiments](#88-matlab-experiments) · [Four figures in one vector PDF](../assets/ch08-pdaf.pdf)
+[![The PDAF weighs each gated report and the possibility of no match, then combines the alternatives into a single track with an updated covariance.](../assets/diagrams/ch08-probabilistic-data-association-filter.png)](../assets/diagrams/ch08-probabilistic-data-association-filter.pdf)
+
+[Diagram (PDF)](../assets/diagrams/ch08-probabilistic-data-association-filter.pdf) · [One PDAF step](../examples/ch08_pdaf_step.m) · [Run the experiments](#88-matlab-experiments) · [Four figures in one vector PDF](../assets/ch08-pdaf.pdf)
 
 ## 8.1 Measurement origin uncertainty
 

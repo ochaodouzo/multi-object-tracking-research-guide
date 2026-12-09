@@ -2,7 +2,9 @@
 
 We derive the first-order extended Kalman filter (EKF) for nonlinear motion and measurement models. We use a range and bearing sensor to show where the Jacobians enter the calculation. MATLAB experiments test how angle wrapping and linearization affect the state estimate and its uncertainty.
 
-[One EKF step](../examples/ch05_ekf_step.m) · [Run the experiments](#55-when-a-bearing-crosses-180-degrees) · [Three figures in one vector PDF](../assets/ch05-extended-kalman-filter.pdf)
+[![The EKF predicts with nonlinear functions, propagates uncertainty with Jacobians and wraps the bearing error before correction.](../assets/diagrams/ch05-extended-kalman-filter.png)](../assets/diagrams/ch05-extended-kalman-filter.pdf)
+
+[Diagram (PDF)](../assets/diagrams/ch05-extended-kalman-filter.pdf) · [One EKF step](../examples/ch05_ekf_step.m) · [Run the experiments](#55-when-a-bearing-crosses-180-degrees) · [Three figures in one vector PDF](../assets/ch05-extended-kalman-filter.pdf)
 
 ## 5.1 What changes when a sensor reports angles?
 

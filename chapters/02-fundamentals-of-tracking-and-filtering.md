@@ -6,7 +6,9 @@ The cyclist on the left started at $-3$ m and reached $-1$ m one second later. K
 
 Follow one cyclist for now. We know which reports belong to this cyclist. This lets us study estimation without solving the association problem at the same time.
 
-[Run the experiment](#29-a-first-matlab-experiment) · [MATLAB source](../examples/ch02_fundamentals.m) · [All seven figures in one vector PDF](../assets/ch02-fundamentals.pdf)
+[![A motion model predicts position. A fixed gain sets how far the estimate moves toward the new measurement.](../assets/diagrams/ch02-prediction-and-correction.png)](../assets/diagrams/ch02-prediction-and-correction.pdf)
+
+[Diagram (PDF)](../assets/diagrams/ch02-prediction-and-correction.pdf) · [Run the experiment](#29-a-first-matlab-experiment) · [MATLAB source](../examples/ch02_fundamentals.m) · [Seven experiment figures (PDF)](../assets/ch02-fundamentals.pdf)
 
 ## 2.1 Why do we need filtering?
 

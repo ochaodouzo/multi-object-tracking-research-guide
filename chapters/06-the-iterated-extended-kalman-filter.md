@@ -2,7 +2,9 @@
 
 We derive the iterated extended Kalman filter (IEKF) and show why it uses the same prior at every iteration. We connect the update to Gauss–Newton optimization and work through two iterations by hand. In MATLAB, we compare accuracy, uncertainty and runtime against the EKF on the same measurements.
 
-[One IEKF step](../examples/ch06_iekf_step.m) · [Run the experiments](#67-paired-experiments-in-matlab) · [Three figures in one vector PDF](../assets/ch06-iterated-ekf.pdf)
+[![The IEKF relinearizes at each iterate using the same prior and measurement. It updates the covariance once at the end of the inner loop.](../assets/diagrams/ch06-iterated-extended-kalman-filter.png)](../assets/diagrams/ch06-iterated-extended-kalman-filter.pdf)
+
+[Diagram (PDF)](../assets/diagrams/ch06-iterated-extended-kalman-filter.pdf) · [One IEKF step](../examples/ch06_iekf_step.m) · [Run the experiments](#67-paired-experiments-in-matlab) · [Three figures in one vector PDF](../assets/ch06-iterated-ekf.pdf)
 
 ## 6.1 Why revisit the EKF update?
 

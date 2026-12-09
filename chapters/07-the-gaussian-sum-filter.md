@@ -2,7 +2,9 @@
 
 We use a Gaussian sum filter (GSF) to track one object when several positions remain plausible. We derive the prediction, update each component and calculate its probability. Three MATLAB experiments show what a single Gaussian can lose, where local linearization fails and how merging changes a density.
 
-[One filter step](../examples/ch07_gsf_step.m) · [Run the experiments](#78-matlab-experiments-and-limitations) · [Three figures in one vector PDF](../assets/ch07-gaussian-sum-filter.pdf)
+[![The Gaussian sum filter updates each component separately and normalizes its weight using the measurement likelihood.](../assets/diagrams/ch07-gaussian-sum-filter.png)](../assets/diagrams/ch07-gaussian-sum-filter.pdf)
+
+[Diagram (PDF)](../assets/diagrams/ch07-gaussian-sum-filter.pdf) · [One filter step](../examples/ch07_gsf_step.m) · [Run the experiments](#78-matlab-experiments-and-limitations) · [Three figures in one vector PDF](../assets/ch07-gaussian-sum-filter.pdf)
 
 ## 7.1 Beyond a single Gaussian
 
