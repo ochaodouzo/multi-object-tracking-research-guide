@@ -414,4 +414,4 @@ disp(check_ch05_tracking_ekf())
 
 **Next question.** A large correction can move the estimate far from the point where we computed the Jacobian. Can we improve the local approximation without counting the same report twice?
 
-[Previous · The Kalman Filter](04-the-kalman-filter.md) · [Back to the guide](../README.md) · [Study resources](../resources/README.md)
+[Previous · The Kalman Filter](04-the-kalman-filter.md) · [Next · The Iterated Extended Kalman Filter](06-the-iterated-extended-kalman-filter.md) · [Back to the guide](../README.md) · [Study resources](../resources/README.md)

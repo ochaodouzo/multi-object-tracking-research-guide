@@ -46,6 +46,12 @@ We derive the extended Kalman filter (EKF) and explain how Jacobians propagate u
 
 [Run the MATLAB experiments](examples/ch05_extended_kalman_filter.m) · [Three figures in one PDF](assets/ch05-extended-kalman-filter.pdf)
 
+### [Chapter 6 · The Iterated Extended Kalman Filter](chapters/06-the-iterated-extended-kalman-filter.md)
+
+We derive the iterated extended Kalman filter (IEKF) as a Gauss–Newton method. We explain how to refine a measurement update while keeping the prior fixed. MATLAB experiments compare the EKF and IEKF in terms of position error, uncertainty and runtime. We also examine why an iteration can fail to converge.
+
+[Run the MATLAB experiments](examples/ch06_iterated_ekf.m) · [Three figures in one PDF](assets/ch06-iterated-ekf.pdf)
+
 ## Optional reading
 
 [Study resources](resources/README.md) · [Two possible assignments](chapters/02-learning-roadmap.md) · [Reading a tracking paper](chapters/03-reading-a-tracking-paper.md) · [Paper reading template](templates/paper-reading-template.md)

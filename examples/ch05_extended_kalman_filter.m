@@ -103,6 +103,9 @@ for j = 1:2
     truth = prior(1:2) + offsets;
     reports = [hypot(truth(1, :), truth(2, :)); atan2(truth(2, :), truth(1, :))] + noise;
     reports(2, :) = mod(reports(2, :) + pi, 2 * pi) - pi;
+    % Chapter 6 replays these exact trials. Truth is used only for scoring.
+    coverage.cases(j) = struct('prior', prior, 'priorP', initialP, 'R', R, ...
+        'reports', reports, 'truth_m', truth);
     [estimate, P] = ch05_ekf_step(prior, initialP, reports, 1, zeros(4), R);
     C = P(1:2, 1:2);
     errors = estimate(1:2, :) - truth;
