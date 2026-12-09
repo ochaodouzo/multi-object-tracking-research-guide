@@ -32,7 +32,11 @@ We distinguish what a sensor measures from what a tracker estimates. Matching de
 
 We introduce motion and measurement models and use covariance to describe uncertainty. We then show how a filter predicts an object's state and corrects that prediction with a new measurement.
 
-[![A motion model predicts position. A fixed gain sets how far the estimate moves toward the new measurement.](assets/diagrams/ch02-prediction-and-correction.png)](assets/diagrams/ch02-prediction-and-correction.pdf)
+<p align="center">
+  <a href="assets/diagrams/ch02-prediction-and-correction.pdf">
+    <img src="assets/diagrams/ch02-prediction-and-correction.png" width="65%" alt="A motion model predicts position. A fixed gain sets how far the estimate moves toward the new measurement.">
+  </a>
+</p>
 
 [Run the MATLAB experiment](examples/ch02_fundamentals.m) · [Seven figures in one PDF](assets/ch02-fundamentals.pdf)
 
@@ -40,7 +44,11 @@ We introduce motion and measurement models and use covariance to describe uncert
 
 We derive the alpha-beta filter and show how it estimates position and velocity from position measurements alone. We examine when initial errors decay. MATLAB experiments show how the velocity gain affects noise sensitivity and the response to changes in motion.
 
-[![The alpha-beta filter uses one position innovation to correct both position and velocity with fixed gains.](assets/diagrams/ch03-alpha-beta-filter.png)](assets/diagrams/ch03-alpha-beta-filter.pdf)
+<p align="center">
+  <a href="assets/diagrams/ch03-alpha-beta-filter.pdf">
+    <img src="assets/diagrams/ch03-alpha-beta-filter.png" width="65%" alt="The alpha-beta filter uses one position innovation to correct both position and velocity with fixed gains.">
+  </a>
+</p>
 
 [Run the MATLAB experiment](examples/ch03_alpha_beta.m) · [Three figures in one PDF](assets/ch03-alpha-beta.pdf)
 
@@ -48,7 +56,11 @@ We derive the alpha-beta filter and show how it estimates position and velocity 
 
 We derive the Kalman gain and show how the filter updates the state and its error covariance. MATLAB experiments explore missing measurements and compare the filter's uncertainty estimates with observed errors.
 
-[![The Kalman filter computes its gain from uncertainty. If no report arrives, the predicted state and covariance pass through unchanged.](assets/diagrams/ch04-kalman-filter.png)](assets/diagrams/ch04-kalman-filter.pdf)
+<p align="center">
+  <a href="assets/diagrams/ch04-kalman-filter.pdf">
+    <img src="assets/diagrams/ch04-kalman-filter.png" width="65%" alt="The Kalman filter computes its gain from uncertainty. If no report arrives, the predicted state and covariance pass through unchanged.">
+  </a>
+</p>
 
 [Run the MATLAB experiments](examples/ch04_kalman_filter.m) · [Three figures in one PDF](assets/ch04-kalman-filter.pdf)
 
@@ -56,7 +68,11 @@ We derive the Kalman gain and show how the filter updates the state and its erro
 
 We derive the extended Kalman filter (EKF) and explain how Jacobians propagate uncertainty through nonlinear models. MATLAB experiments show how to handle angular measurements and check whether the filter's error ellipses match the observed errors.
 
-[![The EKF predicts with nonlinear functions, propagates uncertainty with Jacobians and wraps the bearing error before correction.](assets/diagrams/ch05-extended-kalman-filter.png)](assets/diagrams/ch05-extended-kalman-filter.pdf)
+<p align="center">
+  <a href="assets/diagrams/ch05-extended-kalman-filter.pdf">
+    <img src="assets/diagrams/ch05-extended-kalman-filter.png" width="65%" alt="The EKF predicts with nonlinear functions, propagates uncertainty with Jacobians and wraps the bearing error before correction.">
+  </a>
+</p>
 
 [Run the MATLAB experiments](examples/ch05_extended_kalman_filter.m) · [Three figures in one PDF](assets/ch05-extended-kalman-filter.pdf)
 
@@ -64,7 +80,11 @@ We derive the extended Kalman filter (EKF) and explain how Jacobians propagate u
 
 We derive the iterated extended Kalman filter (IEKF) as a Gauss–Newton method. We explain how to refine a measurement update while keeping the prior fixed. MATLAB experiments compare the EKF and IEKF in terms of position error, uncertainty and runtime. We also examine why an iteration can fail to converge.
 
-[![The IEKF relinearizes at each iterate using the same prior and measurement. It updates the covariance once at the end of the inner loop.](assets/diagrams/ch06-iterated-extended-kalman-filter.png)](assets/diagrams/ch06-iterated-extended-kalman-filter.pdf)
+<p align="center">
+  <a href="assets/diagrams/ch06-iterated-extended-kalman-filter.pdf">
+    <img src="assets/diagrams/ch06-iterated-extended-kalman-filter.png" width="65%" alt="The IEKF relinearizes at each iterate using the same prior and measurement. It updates the covariance once at the end of the inner loop.">
+  </a>
+</p>
 
 [Run the MATLAB experiments](examples/ch06_iterated_ekf.m) · [Three figures in one PDF](assets/ch06-iterated-ekf.pdf)
 
@@ -72,7 +92,11 @@ We derive the iterated extended Kalman filter (IEKF) as a Gauss–Newton method.
 
 We derive the Gaussian sum filter (GSF) for a single object with several plausible states. We show how each measurement changes the component estimates and their probabilities. MATLAB experiments compare the GSF with the EKF and IEKF, then measure the accuracy and cost of merging components.
 
-[![The Gaussian sum filter updates each component separately and normalizes its weight using the measurement likelihood.](assets/diagrams/ch07-gaussian-sum-filter.png)](assets/diagrams/ch07-gaussian-sum-filter.pdf)
+<p align="center">
+  <a href="assets/diagrams/ch07-gaussian-sum-filter.pdf">
+    <img src="assets/diagrams/ch07-gaussian-sum-filter.png" width="65%" alt="The Gaussian sum filter updates each component separately and normalizes its weight using the measurement likelihood.">
+  </a>
+</p>
 
 [Run the MATLAB experiments](examples/ch07_gaussian_sum_filter.m) · [Three figures in one PDF](assets/ch07-gaussian-sum-filter.pdf)
 
@@ -80,7 +104,11 @@ We derive the Gaussian sum filter (GSF) for a single object with several plausib
 
 We derive the probabilistic data association filter (PDAF) for a single track in clutter. We explain how to validate reports, calculate association probabilities and account for uncertainty about each report's source. MATLAB experiments compare the PDAF with nearest neighbor under clutter and missed detections.
 
-[![The PDAF weighs each gated report and the possibility of no match, then combines the alternatives into a single track with an updated covariance.](assets/diagrams/ch08-probabilistic-data-association-filter.png)](assets/diagrams/ch08-probabilistic-data-association-filter.pdf)
+<p align="center">
+  <a href="assets/diagrams/ch08-probabilistic-data-association-filter.pdf">
+    <img src="assets/diagrams/ch08-probabilistic-data-association-filter.png" width="65%" alt="The PDAF weighs each gated report and the possibility of no match, then combines the alternatives into a single track with an updated covariance.">
+  </a>
+</p>
 
 [Run the MATLAB experiments](examples/ch08_pdaf.m) · [Four figures in one PDF](assets/ch08-pdaf.pdf)
 
