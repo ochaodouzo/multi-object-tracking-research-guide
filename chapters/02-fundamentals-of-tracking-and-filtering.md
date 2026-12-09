@@ -312,6 +312,6 @@ Try to answer these questions without the plots.
 
 For a general treatment, read Sections 6.1 and 6.2 of Särkkä and Svensson's [*Bayesian Filtering and Smoothing*, 2nd ed.](https://users.aalto.fi/~ssarkka/pub/bfs_book_2023_online.pdf). Match their state transition and observation model to the two matrices in this chapter.
 
-**Next question.** After the cyclist speeds up, the reports tend to land ahead of our prediction. Could we use that same innovation to correct the velocity too? This is where we will start with the alpha-beta filter.
+**Next question.** After the cyclist speeds up, the reports tend to land ahead of our prediction. Could we use that same innovation to correct the velocity too?
 
-[Previous · Understanding the Tracking Problem](01-understanding-the-tracking-problem.md) · [Back to the guide](../README.md) · [Optional reading and exercises](../resources/README.md)
+[Previous · Understanding the Tracking Problem](01-understanding-the-tracking-problem.md) · [Next · The Alpha-Beta Filter](03-the-alpha-beta-filter.md) · [Back to the guide](../README.md) · [Optional reading and exercises](../resources/README.md)

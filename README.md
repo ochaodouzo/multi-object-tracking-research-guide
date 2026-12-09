@@ -7,7 +7,7 @@ I wrote this guide for researchers who are new to multi-object tracking. When we
 ## How the guide is organized
 
 1. In [**Chapters 1 and 2**](#reading-path), we follow two cyclists as their paths cross. We then focus on one cyclist to see how a filter combines a motion prediction with a noisy measurement.
-2. We will study **tracking filters in historical order**, one filter at a time. For each filter, we will explain why it was developed, derive its equations, and work through a small example by hand. We will then test its assumptions in MATLAB.
+2. Starting with the [**alpha-beta filter**](chapters/03-the-alpha-beta-filter.md), we study tracking filters in historical order. For each filter, we explain why it was developed, derive its equations, and work through an example by hand. We then test its assumptions in MATLAB.
 3. We will return to **multi-object tracking** and ask how to maintain each cyclist's identity through a crossing. What can we infer about the number of cyclists when the sensor misses a detection?
 
 The [optional reading](#optional-reading) includes study resources, a guided paper discussion, and a reusable reading template.
@@ -26,7 +26,13 @@ The predicted position is 1 m. The sensor reports 1.6 m. Where would you put the
 
 [Run the MATLAB experiment](examples/ch02_fundamentals.m) · [Seven figures in one PDF](assets/ch02-fundamentals.pdf)
 
-Next we will use the same position report to correct velocity with the alpha-beta filter.
+### [Chapter 3 · The Alpha-Beta Filter](chapters/03-the-alpha-beta-filter.md)
+
+The sensor reports 1.6 m. Did the cyclist speed up, or was the reading off? Use one position report to correct both position and velocity. Then replay the same 500 rides from Chapter 2 to see how the velocity gain affects both estimates.
+
+![The first report is identical on two rides. Later reports reveal a single sensor error on one ride and a sustained speed change on the other.](assets/ch03-two-rides.png)
+
+[Run the MATLAB experiment](examples/ch03_alpha_beta.m) · [Three figures in one PDF](assets/ch03-alpha-beta.pdf)
 
 ## Optional reading
 
