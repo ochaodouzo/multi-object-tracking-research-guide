@@ -58,6 +58,12 @@ We derive the Gaussian sum filter (GSF) for a single object with several plausib
 
 [Run the MATLAB experiments](examples/ch07_gaussian_sum_filter.m) · [Three figures in one PDF](assets/ch07-gaussian-sum-filter.pdf)
 
+### [Chapter 8 · The Probabilistic Data Association Filter](chapters/08-the-probabilistic-data-association-filter.md)
+
+We derive the probabilistic data association filter (PDAF) for a single track in clutter. We explain how to validate reports, calculate association probabilities and account for uncertainty about each report's source. MATLAB experiments compare the PDAF with nearest neighbor under clutter and missed detections.
+
+[Run the MATLAB experiments](examples/ch08_pdaf.m) · [Four figures in one PDF](assets/ch08-pdaf.pdf)
+
 ## Optional reading
 
 [Study resources](resources/README.md) · [Two possible assignments](chapters/02-learning-roadmap.md) · [Reading a tracking paper](chapters/03-reading-a-tracking-paper.md) · [Paper reading template](templates/paper-reading-template.md)

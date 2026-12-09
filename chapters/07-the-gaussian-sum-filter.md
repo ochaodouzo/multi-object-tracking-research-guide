@@ -375,4 +375,4 @@ The tests also check unequal component variances, log weights under numerical un
 
 **Next question.** When either of two reports could belong to one track, how should we weigh those alternatives?
 
-[Previous · The Iterated Extended Kalman Filter](06-the-iterated-extended-kalman-filter.md) · [Back to the guide](../README.md) · [Study resources](../resources/README.md)
+[Previous · The Iterated Extended Kalman Filter](06-the-iterated-extended-kalman-filter.md) · [Next · The Probabilistic Data Association Filter](08-the-probabilistic-data-association-filter.md) · [Back to the guide](../README.md) · [Study resources](../resources/README.md)
