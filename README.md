@@ -1,8 +1,16 @@
 # A Research Guide to Multi-Object Tracking
 
-When I started studying multi-object tracking, I could follow the equations in a paper. I still struggled with two questions. What did the sensor measure? What was the algorithm trying to estimate?
+We wrote this guide for researchers who are new to multi-object tracking. When we read a tracking paper, we start with two questions.
 
-I wrote this guide for researchers who are new to tracking. We start with a few detections, build a motion model, and check our predictions in MATLAB. As we study each filter, we will ask what problem it solved, how its equations work, and when its assumptions break down.
+**What does the sensor measure? What are we trying to estimate?**
+
+## How the guide is organized
+
+1. In [**Chapters 1 and 2**](#reading-path), we follow two cyclists as their paths cross. We then focus on one cyclist to see how a filter combines a motion prediction with a noisy measurement.
+2. We will study **tracking filters in historical order**, one filter at a time. For each filter, we will explain why it was developed, derive its equations, and work through a small example by hand. We will then test its assumptions in MATLAB.
+3. We will return to **multi-object tracking** and ask how to maintain each cyclist's identity through a crossing. What can we infer about the number of cyclists when the sensor misses a detection?
+
+The [optional reading](#optional-reading) includes study resources, a guided paper discussion, and a reusable reading template.
 
 ## Reading path
 
