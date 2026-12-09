@@ -1,6 +1,6 @@
 # A Research Guide to Multi-Object Tracking
 
-We wrote this guide for researchers who are new to multi-object tracking. When we read a tracking paper, we start with two questions.
+I wrote this guide for researchers who are new to multi-object tracking. When we read a tracking paper, we start with two questions.
 
 **What does the sensor measure? What are we trying to estimate?**
 
