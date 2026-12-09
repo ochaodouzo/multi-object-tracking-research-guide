@@ -361,4 +361,4 @@ In these experiments, the near case benefits from a new linearization. The far c
 
 **Next question.** How much information do we lose when we summarize several plausible positions with one mean and one covariance?
 
-[Previous · The Extended Kalman Filter](05-the-extended-kalman-filter.md) · [Back to the guide](../README.md) · [Study resources](../resources/README.md)
+[Previous · The Extended Kalman Filter](05-the-extended-kalman-filter.md) · [Next · The Gaussian Sum Filter](07-the-gaussian-sum-filter.md) · [Back to the guide](../README.md) · [Study resources](../resources/README.md)

@@ -52,6 +52,12 @@ We derive the iterated extended Kalman filter (IEKF) as a Gauss–Newton method.
 
 [Run the MATLAB experiments](examples/ch06_iterated_ekf.m) · [Three figures in one PDF](assets/ch06-iterated-ekf.pdf)
 
+### [Chapter 7 · The Gaussian Sum Filter](chapters/07-the-gaussian-sum-filter.md)
+
+We derive the Gaussian sum filter (GSF) for a single object with several plausible states. We show how each measurement changes the component estimates and their probabilities. MATLAB experiments compare the GSF with the EKF and IEKF, then measure the accuracy and cost of merging components.
+
+[Run the MATLAB experiments](examples/ch07_gaussian_sum_filter.m) · [Three figures in one PDF](assets/ch07-gaussian-sum-filter.pdf)
+
 ## Optional reading
 
 [Study resources](resources/README.md) · [Two possible assignments](chapters/02-learning-roadmap.md) · [Reading a tracking paper](chapters/03-reading-a-tracking-paper.md) · [Paper reading template](templates/paper-reading-template.md)
