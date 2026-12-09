@@ -287,6 +287,6 @@ assert(norm(reference - ours, inf) < 1e-12)
 
 </details>
 
-**Next question.** We chose two gains and kept them fixed. If the sensor becomes less precise, how should the gains change? In the next chapter we will use uncertainty to compute the correction, starting with [Kalman's 1960 paper](https://doi.org/10.1115/1.3662552).
+**Next question.** We chose two gains and kept them fixed. If the sensor becomes less precise, how should the gains change?
 
-[Previous · Fundamentals of Tracking and Filtering](02-fundamentals-of-tracking-and-filtering.md) · [Back to the guide](../README.md) · [Study resources](../resources/README.md)
+[Previous · Fundamentals of Tracking and Filtering](02-fundamentals-of-tracking-and-filtering.md) · [Next · The Kalman Filter](04-the-kalman-filter.md) · [Back to the guide](../README.md) · [Study resources](../resources/README.md)

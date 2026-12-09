@@ -34,6 +34,12 @@ We derive the alpha-beta filter and show how it estimates position and velocity 
 
 [Run the MATLAB experiment](examples/ch03_alpha_beta.m) · [Three figures in one PDF](assets/ch03-alpha-beta.pdf)
 
+### [Chapter 4 · The Kalman Filter](chapters/04-the-kalman-filter.md)
+
+We derive the Kalman gain and show how the filter updates the state and its error covariance. MATLAB experiments explore missing measurements and compare the filter's uncertainty estimates with observed errors.
+
+[Run the MATLAB experiments](examples/ch04_kalman_filter.m) · [Three figures in one PDF](assets/ch04-kalman-filter.pdf)
+
 ## Optional reading
 
 [Study resources](resources/README.md) · [Two possible assignments](chapters/02-learning-roadmap.md) · [Reading a tracking paper](chapters/03-reading-a-tracking-paper.md) · [Paper reading template](templates/paper-reading-template.md)
