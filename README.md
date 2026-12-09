@@ -16,19 +16,19 @@ The [optional reading](#optional-reading) includes study resources, a guided pap
 
 ### [Chapter 1 · Understanding the Tracking Problem](chapters/01-understanding-the-tracking-problem.md)
 
-Start with six detections. Two different pairs of tracks pass through all six. Sketch the paths, then use MATLAB to see how a motion assumption changes the answer.
+We distinguish what a sensor measures from what a tracker estimates. We explain why detections can be difficult to match to objects and why counting detections can give the wrong number of objects.
 
 ![Two possible paths for each target. Both explanations fit the same six position measurements.](assets/ch01-associations.png)
 
 ### [Chapter 2 · Fundamentals of Tracking and Filtering](chapters/02-fundamentals-of-tracking-and-filtering.md)
 
-The predicted position is 1 m. The sensor reports 1.6 m. Where would you put the cyclist? Work through one correction by hand, then see what happens when the cyclist speeds up.
+We introduce motion and measurement models and use covariance to describe uncertainty. We then show how a filter predicts an object's state and corrects that prediction with a new measurement.
 
 [Run the MATLAB experiment](examples/ch02_fundamentals.m) · [Seven figures in one PDF](assets/ch02-fundamentals.pdf)
 
 ### [Chapter 3 · The Alpha-Beta Filter](chapters/03-the-alpha-beta-filter.md)
 
-The sensor reports 1.6 m. Did the cyclist speed up, or was the reading off? Use one position report to correct both position and velocity. Then replay the same 500 rides from Chapter 2 to see how the velocity gain affects both estimates.
+We derive the alpha-beta filter and show how it estimates position and velocity from position measurements alone. We examine when initial errors decay. MATLAB experiments show how the velocity gain affects noise sensitivity and the response to changes in motion.
 
 ![The first report is identical on two rides. Later reports reveal a single sensor error on one ride and a sustained speed change on the other.](assets/ch03-two-rides.png)
 
