@@ -16,4 +16,10 @@ Start with six detections. Two different pairs of tracks pass through all six. S
 
 How confident should you be in a match? Revisit the six points with a noisy sensor. Work through a Kalman update, compare two assignments, and test your answer in MATLAB. Use the reading list to choose what to study next.
 
-Chapter 3 will cover how to read a tracking paper and choose a baseline. Later chapters will cover reproducibility, experimental design, evaluation, and writing up the findings.
+### [Chapter 3 · How to Read a Tracking Paper and Choose a Baseline](chapters/03-reading-a-tracking-paper.md)
+
+What should a tracker do when two assignments are equally likely? Follow one idea from a classic paper to a MATLAB experiment. Compare crossing paths with two cyclists riding side by side.
+
+[Paper reading template](templates/paper-reading-template.md) · [Worked example](templates/fortmann-1983.md)
+
+Next, we will plan how to reproduce a published result. Later chapters will cover experimental design, evaluation, and writing up the findings.

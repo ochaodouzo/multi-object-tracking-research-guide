@@ -175,4 +175,4 @@ For example, hold both predictions and reports fixed. Change only the assumed se
 
 Chapter 3 will use these notes to read a tracking paper and choose a baseline.
 
-[Previous · Understanding the Tracking Problem](01-understanding-the-tracking-problem.md) · [Back to the guide](../README.md)
+[Previous · Understanding the Tracking Problem](01-understanding-the-tracking-problem.md) · [Back to the guide](../README.md) · [Next · Reading a Tracking Paper](03-reading-a-tracking-paper.md)
