@@ -1,8 +1,6 @@
 # A Research Guide to Multi-Object Tracking
 
-I wrote this guide for researchers who are new to multi-object tracking. When we read a tracking paper, we start with two questions.
-
-**What does the sensor measure? What are we trying to estimate?**
+This guide is for readers getting started in multi-object tracking research. It introduces the fundamentals of tracking, filtering, and data association, with simple MATLAB examples you can run and modify.
 
 ## How the guide is organized
 
@@ -16,7 +14,7 @@ The [optional reading](#optional-reading) includes study resources, a guided pap
 
 ### [Chapter 1 · Understanding the Tracking Problem](chapters/01-understanding-the-tracking-problem.md)
 
-We distinguish what a sensor measures from what a tracker estimates. We explain why detections can be difficult to match to objects and why counting detections can give the wrong number of objects.
+We distinguish what a sensor measures from what a tracker estimates. Matching detections to objects can be ambiguous. Missed detections and false alarms can make the detection count differ from the object count.
 
 ![Two possible paths for each target. Both explanations fit the same six position measurements.](assets/ch01-associations.png)
 
