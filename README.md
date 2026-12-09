@@ -4,11 +4,19 @@ This guide is for readers getting started in multi-object tracking research. It 
 
 ## How the guide is organized
 
-1. In [**Chapters 1 and 2**](#reading-path), we follow two cyclists as their paths cross. We then focus on one cyclist to see how a filter combines a motion prediction with a noisy measurement.
-2. Starting with the [**alpha-beta filter**](chapters/03-the-alpha-beta-filter.md), we study tracking filters in historical order. For each filter, we explain why it was developed, derive its equations, and work through an example by hand. We then test its assumptions in MATLAB.
-3. We will return to **multi-object tracking** and ask how to maintain each cyclist's identity through a crossing. What can we infer about the number of cyclists when the sensor misses a detection?
+We start with the tracking problem and then study filters in historical order. For each filter, we explain why it was developed and derive its equations. We work through an update by hand and test the filter's assumptions in MATLAB.
 
-The [optional reading](#optional-reading) includes study resources, a guided paper discussion, and a reusable reading template.
+| Chapters | Focus | What we learn |
+| --- | --- | --- |
+| [1](chapters/01-understanding-the-tracking-problem.md) and [2](chapters/02-fundamentals-of-tracking-and-filtering.md) | Tracking fundamentals | We distinguish detections from tracks and combine a motion prediction with a noisy measurement. |
+| [3](chapters/03-the-alpha-beta-filter.md) and [4](chapters/04-the-kalman-filter.md) | Linear filtering | We compare the fixed gains of the alpha-beta filter with the Kalman gain, which adapts to uncertainty. |
+| [5](chapters/05-the-extended-kalman-filter.md) and [6](chapters/06-the-iterated-extended-kalman-filter.md) | Nonlinear filtering | We derive the extended Kalman filter (EKF) and examine when the iterated EKF improves a measurement update. |
+| [7](chapters/07-the-gaussian-sum-filter.md) | Gaussian sum filtering | We use the Gaussian sum filter (GSF) to track several plausible positions for one object. |
+| [8](chapters/08-the-probabilistic-data-association-filter.md) | Data association | We use the probabilistic data association filter (PDAF) to estimate which report, if any, belongs to a single track in clutter. |
+
+**Planned chapters** will extend data association to multiple tracks. We will study how to maintain object identities and estimate the number of objects despite missed detections and false alarms.
+
+The [optional reading](#optional-reading) includes study resources, a data association exercise, a guided paper discussion, and a reusable reading template.
 
 ## Reading path
 
