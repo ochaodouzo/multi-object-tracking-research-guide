@@ -1,6 +1,6 @@
-# Chapter 3. How to Read a Tracking Paper and Choose a Baseline
+# Optional study · How to Read a Tracking Paper and Choose a Baseline
 
-In [Chapter 2](02-learning-roadmap.md), the two cyclists had the same predicted position in one example. Either cyclist could have produced the point on the left. Both assignments had probability 0.5.
+In the [two-cyclist exercise](02-learning-roadmap.md#23-two-targets), both cyclists had the same predicted position in one example. Either cyclist could have produced the point on the left. Both assignments had probability 0.5.
 
 **What should a tracker do with a tie?** Choose one assignment, or let both influence each estimate? We will follow this question through a paper, a calculation, and a MATLAB experiment.
 
@@ -64,7 +64,7 @@ A joint event describes the entire scan. A marginal asks about one link. With th
 
 ## 3.4 A guided reading example
 
-Return to the two cyclists. The last scan contains $z_L=-1$ m and $z_R=1$ m. Chapter 2 treated the predicted positions as fixed. Now each horizontal prediction is Gaussian with mean zero and variance $P^-=4$ m². The predictions are independent. Assume independent, zero-mean Gaussian measurement errors with variance $R=1$ m².
+Return to the two cyclists. The last scan contains $z_L=-1$ m and $z_R=1$ m. That exercise treated the predicted positions as fixed. Now each horizontal prediction is Gaussian with mean zero and variance $P^-=4$ m². The predictions are independent. Assume independent, zero-mean Gaussian measurement errors with variance $R=1$ m².
 
 ![Two matchings link tracks A and B to the same reports. In one, A gets the left report. In the other, A gets the right report. Each has probability one half.](../assets/ch03-events.png)
 
@@ -195,6 +195,6 @@ disp(quieter.parallel(end, :))
 
 With the same seed, the final JPDA gap is about 0.007 m. Did you expect a quieter sensor to produce a smaller gap here? The gap measures how far apart the estimates are. To check position accuracy, compare each estimate with its true position.
 
-Finish your [reading notes](../templates/paper-reading-template.md) with one testable question, a baseline, and a result that would change your mind. The next chapter will use these notes to plan a reproduction.
+Finish your [reading notes](../templates/paper-reading-template.md) with one testable question, a baseline, and a result that would change your mind. These notes can guide your first attempt to reproduce a result.
 
-[Previous · A Learning Roadmap](02-learning-roadmap.md) · [Back to the guide](../README.md)
+[Two-cyclist exercise](02-learning-roadmap.md) · [Study resources](../resources/README.md) · [Back to the guide](../README.md)

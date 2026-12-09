@@ -1,4 +1,6 @@
-# Chapter 2. A Learning Roadmap for Multi-Object Tracking
+# Optional study · A Learning Roadmap for Multi-Object Tracking
+
+Looking for the main chapter? Read [Chapter 2 · Fundamentals of Tracking and Filtering](02-fundamentals-of-tracking-and-filtering.md). This optional study explores what happens when we do not know which cyclist produced each report.
 
 In [Chapter 1](01-understanding-the-tracking-problem.md), two pairs of paths fit the same six points. For the cyclist who started on the left, constant velocity favored the point on the right. **How much confidence should we put in that match?**
 
@@ -167,12 +169,12 @@ Return to the missing point in Chapter 1. A cyclist may have left, or the sensor
 
 Our two assignments no longer cover all possibilities. One cyclist could generate both points. We may also want to estimate the cyclist's spatial extent. Start with the measurement models in [Granström, Baum, and Reuter's tutorial on extended object tracking](https://arxiv.org/abs/1604.00970).
 
-## Before Chapter 3
+## Before reading a paper
 
 Choose one paper above. Write down the measurements, the unknowns, and one assumption you could change. Then propose a comparison that isolates that change.
 
 For example, hold both predictions and reports fixed. Change only the assumed sensor noise. Record the selected match **and** its probability. What difference would you miss if you recorded only the match?
 
-Chapter 3 will use these notes to read a tracking paper and choose a baseline.
+Use these notes in the [guided reading exercise](03-reading-a-tracking-paper.md).
 
-[Previous · Understanding the Tracking Problem](01-understanding-the-tracking-problem.md) · [Back to the guide](../README.md) · [Next · Reading a Tracking Paper](03-reading-a-tracking-paper.md)
+[Back to Chapter 2](02-fundamentals-of-tracking-and-filtering.md) · [Study resources](../resources/README.md) · [Back to the guide](../README.md)

@@ -82,4 +82,4 @@ What grows with the number of tracks, reports, or hypotheses? Record any pruning
 - [ ] I can reproduce one calculation without the authors' code.
 - [ ] I have separated a reported result from my proposed experiment.
 
-[Worked example](fortmann-1983.md) · [Chapter 3](../chapters/03-reading-a-tracking-paper.md)
+[Worked example](fortmann-1983.md) · [Paper study](../chapters/03-reading-a-tracking-paper.md)

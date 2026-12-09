@@ -63,6 +63,6 @@
 
 **My test.** At a fixed true gap of 1 m, I predict a smaller mean estimated gap for JPDA than for GNN. I will evaluate the paired difference at 32 s over 500 noise realizations. A zero or negative GNN-minus-JPDA mean would challenge this prediction. I would also check the uncertainty of that mean.
 
-**My result.** With a 2 m sensor standard deviation, the mean difference was 2.401 m. Its Monte Carlo standard error was 0.043 m. [Chapter 3, Fig. 5](../chapters/03-reading-a-tracking-paper.md#36-from-reading-to-a-research-question) shows why a smaller gap alone cannot establish better tracking.
+**My result.** With a 2 m sensor standard deviation, the mean difference was 2.401 m. Its Monte Carlo standard error was 0.043 m. [Paper study, Fig. 5](../chapters/03-reading-a-tracking-paper.md#36-from-reading-to-a-research-question) shows why a smaller gap alone cannot establish better tracking.
 
-[Blank template](paper-reading-template.md) · [Chapter 3](../chapters/03-reading-a-tracking-paper.md)
+[Blank template](paper-reading-template.md) · [Paper study](../chapters/03-reading-a-tracking-paper.md)
