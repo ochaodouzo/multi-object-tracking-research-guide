@@ -6,8 +6,14 @@ I wrote this guide for researchers who are new to tracking. We start with a few 
 
 ## Reading path
 
-Chapter 1 starts with six detections. Two different pairs of tracks pass through all six. Sketch the paths, then use MATLAB to see how a motion assumption changes the answer. [Chapter 1 · Understanding the Tracking Problem](chapters/01-understanding-the-tracking-problem.md)
+### [Chapter 1 · Understanding the Tracking Problem](chapters/01-understanding-the-tracking-problem.md)
+
+Start with six detections. Two different pairs of tracks pass through all six. Sketch the paths, then use MATLAB to see how a motion assumption changes the answer.
 
 ![Two possible paths for each target. Both explanations fit the same six position measurements.](assets/ch01-associations.png)
 
-Later chapters will cover how to read a paper, choose a baseline, and reproduce a result. The guide will then turn to experimental design, evaluation, and writing up the findings.
+### [Chapter 2 · A Learning Roadmap for Multi-Object Tracking](chapters/02-learning-roadmap.md)
+
+How confident should you be in a match? Revisit the six points with a noisy sensor. Work through a Kalman update, compare two assignments, and test your answer in MATLAB. Use the reading list to choose what to study next.
+
+Chapter 3 will cover how to read a tracking paper and choose a baseline. Later chapters will cover reproducibility, experimental design, evaluation, and writing up the findings.
