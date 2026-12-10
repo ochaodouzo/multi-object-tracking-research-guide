@@ -17,14 +17,15 @@ We start with the tracking problem and then study filters in historical order. F
 | [10](chapters/10-the-joint-probabilistic-data-association-filter.md) | Joint probabilistic data association | We sum joint assignments to find the probability of each track–report link and study why nearby tracks can draw together. |
 | [11](chapters/11-integrated-probabilistic-data-association.md) | Track existence | We use integrated probabilistic data association (IPDA) to estimate whether a rider is present and where the rider is, given presence. |
 | [12](chapters/12-joint-integrated-probabilistic-data-association.md) | Joint track existence | We use joint integrated probabilistic data association (JIPDA) to update two tentative tracks that compete for the same report. |
+| [13](chapters/13-the-probability-hypothesis-density-filter.md) | Population intensity | We use the probability hypothesis density (PHD) filter to estimate how many riders occupy each part of a route as riders enter and leave. |
 
-**Planned chapters** will examine how to track a changing number of objects as new riders enter the scene and others leave.
+**Planned chapters** will explore how to represent population intensity in continuous space and how to estimate the distribution of the number of objects.
 
 The [optional reading](#optional-reading) includes study resources, a data association exercise, a guided paper discussion, and a reusable reading template.
 
 ## Reading path
 
-Select a diagram to open its PDF, or [compare the eleven recursions from Chapters 2–12 in one PDF](assets/diagrams/tracking-filter-recursions.pdf).
+Select a diagram to open its PDF, or [compare the twelve recursions from Chapters 2–13 in one PDF](assets/diagrams/tracking-filter-recursions.pdf).
 
 ### [Chapter 1 · Understanding the Tracking Problem](chapters/01-understanding-the-tracking-problem.md)
 
@@ -163,6 +164,18 @@ We derive the joint existence and association update for two tentative tracks. A
 </p>
 
 [Run the MATLAB experiments](examples/ch12_jipda.m) · [Three experiment figures (PDF)](assets/ch12-jipda.pdf)
+
+### [Chapter 13 · The Probability Hypothesis Density Filter](chapters/13-the-probability-hypothesis-density-filter.md)
+
+We derive the PHD filter and show how to read the expected rider count from its intensity. A two-cell calculation separates missed riders, detections and clutter. MATLAB experiments show how the count model changes the meaning of an empty scan and why an omitted entrance can lead to an undercount.
+
+<p align="center">
+  <a href="assets/diagrams/ch13-probability-hypothesis-density-filter.pdf">
+    <img src="assets/diagrams/ch13-probability-hypothesis-density-filter.png" width="65%" alt="The PHD filter predicts intensity from surviving and new riders, then adds the contributions from missed riders and individual reports.">
+  </a>
+</p>
+
+[Run the MATLAB experiments](examples/ch13_phd.m) · [Three experiment figures (PDF)](assets/ch13-phd.pdf)
 
 ## Optional reading
 

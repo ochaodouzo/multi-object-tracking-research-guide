@@ -169,4 +169,4 @@ The [tests](../tests/test_ch12_jipda.m) use a second implementation that explici
 
 **Next question.** How can we estimate a changing population when a new rider has no candidate track yet?
 
-[Previous · Integrated Probabilistic Data Association](11-integrated-probabilistic-data-association.md) · [Back to the guide](../README.md)
+[Previous · Integrated Probabilistic Data Association](11-integrated-probabilistic-data-association.md) · [Next · The Probability Hypothesis Density Filter](13-the-probability-hypothesis-density-filter.md) · [Back to the guide](../README.md)
