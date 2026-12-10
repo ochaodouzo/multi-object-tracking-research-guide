@@ -177,4 +177,4 @@ The [tests](../tests/test_ch14_gmphd.m) integrate the original continuous PHD up
 
 **Next question.** Two populations can share an intensity and still have different probabilities of containing exactly two riders. How can a filter propagate the count distribution alongside the intensity?
 
-[Previous · The Probability Hypothesis Density Filter](13-the-probability-hypothesis-density-filter.md) · [Back to the guide](../README.md)
+[Previous · The Probability Hypothesis Density Filter](13-the-probability-hypothesis-density-filter.md) · [Next · The Cardinalized PHD Filter](15-the-cardinalized-phd-filter.md) · [Back to the guide](../README.md)

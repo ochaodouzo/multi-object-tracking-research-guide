@@ -19,14 +19,15 @@ We start with the tracking problem and then study filters in historical order. F
 | [12](chapters/12-joint-integrated-probabilistic-data-association.md) | Joint track existence | We use joint integrated probabilistic data association (JIPDA) to update two tentative tracks that compete for the same report. |
 | [13](chapters/13-the-probability-hypothesis-density-filter.md) | Population intensity | We use the probability hypothesis density (PHD) filter to estimate how many riders occupy each part of a route as riders enter and leave. |
 | [14](chapters/14-the-gaussian-mixture-phd-filter.md) | Gaussian mixture PHD | We represent population intensity over continuous states and examine how merging components affects estimated counts and positions. |
+| [15](chapters/15-the-cardinalized-phd-filter.md) | Cardinalized PHD | We update the probability of each possible count alongside the spatial intensity and test how assumptions about arriving riders affect both. |
 
-**Planned chapters** will explore how to estimate the distribution of the number of objects alongside their spatial intensity.
+**Planned chapters** will explore multi-Bernoulli filters, which keep an existence probability and a state distribution for each possible object.
 
 The [optional reading](#optional-reading) includes study resources, a data association exercise, a guided paper discussion, and a reusable reading template.
 
 ## Reading path
 
-Select a diagram to open its PDF, or [compare the thirteen recursions from Chapters 2–14 in one PDF](assets/diagrams/tracking-filter-recursions.pdf).
+Select a diagram to open its PDF, or [compare the fourteen recursions from Chapters 2–15 in one PDF](assets/diagrams/tracking-filter-recursions.pdf).
 
 ### [Chapter 1 · Understanding the Tracking Problem](chapters/01-understanding-the-tracking-problem.md)
 
@@ -189,6 +190,18 @@ We derive the GM-PHD recursion and calculate how a single report updates two Gau
 </p>
 
 [Run the MATLAB experiments](examples/ch14_gmphd.m) · [Three experiment figures (PDF)](assets/ch14-gmphd.pdf)
+
+### [Chapter 15 · The Cardinalized PHD Filter](chapters/15-the-cardinalized-phd-filter.md)
+
+We derive how CPHD updates the count distribution and the intensity from the same scan. A hand calculation checks that both give the same expected count. MATLAB experiments compare models of riders arriving in pairs and show which spatial relationships the filter can retain.
+
+<p align="center">
+  <a href="assets/diagrams/ch15-cardinalized-phd-filter.pdf">
+    <img src="assets/diagrams/ch15-cardinalized-phd-filter.png" width="65%" alt="CPHD predicts the count distribution and spatial intensity, evaluates the scan likelihood for each possible count, and uses the same evidence to update both outputs.">
+  </a>
+</p>
+
+[Run the MATLAB experiments](examples/ch15_cphd.m) · [Three experiment figures (PDF)](assets/ch15-cphd.pdf)
 
 ## Optional reading
 
