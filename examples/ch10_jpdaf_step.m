@@ -13,26 +13,12 @@ arguments
     Z double {mustBeReal, mustBeFinite}
     c (1, 1) struct
 end
-if isequal(Z, [])
-    Z = zeros(2, 0);
-end
-validateattributes(Z, {'double'}, {'2d', 'nrows', 2});
-validateattributes(c.F, {'double'}, {'size', [4, 4], 'real', 'finite'});
-validateattributes(c.H, {'double'}, {'size', [2, 4], 'real', 'finite'});
-validateattributes(c.PD, {'double'}, {'scalar', 'real', '>=', 0, '<=', 1});
-validateattributes(c.clutterMean, {'double'}, {'scalar', 'real', 'finite', 'nonnegative'});
-validateattributes(c.clutterBox, {'double'}, {'size', [2, 2], 'real', 'finite'});
-if any(c.clutterBox(:, 1) >= c.clutterBox(:, 2))
-    error('ch10:ClutterBox', 'The clutter box must have positive area.');
-end
-checkCovariance(c.Q, 4, false);
-checkCovariance(c.R, 2, true);
+Z = validateTwoTrackScan(previousP, Z, c);
 
 [pairs, clutterLog] = twoTrackAssignments(Z, c);
 options = cell(2, 1);
 logWeight = clutterLog;
 for i = 1:2
-    checkCovariance(previousP(:, :, i), 4, false);
     [options{i}, logFactor] = trackReportOptions(previous(:, i), previousP(:, :, i), Z, c);
     logWeight = logWeight + logFactor(1 + pairs(:, i));
 end
@@ -52,14 +38,8 @@ offset = cell(2, 1);
 for i = 1:2
     % Sum complete events containing the same track-report link.
     beta(i, :) = accumarray(1 + pairs(:, i), probability, [nOptions, 1]).';
-    opt = options{i};
-    state(:, i) = opt.state * beta(i, :).';
-    offset{i} = opt.state - state(:, i);
-    within = beta(i, 1) * opt.covariance(:, :, 1) ...
-        + sum(beta(i, 2:end)) * opt.covariance(:, :, 2);
-    spread(:, :, i) = (offset{i} .* beta(i, :)) * offset{i}.';
-    total = within + spread(:, :, i);
-    P(:, :, i) = (total + total.') / 2;
+    [state(:, i), P(:, :, i), spread(:, :, i), offset{i}] = ...
+        mixTrackOptions(options{i}, beta(i, :));
 end
 if nargout > 2
     info.pairs = pairs;
@@ -74,19 +54,5 @@ if nargout > 2
     left = offset{1}(:, 1 + pairs(:, 1));
     right = offset{2}(:, 1 + pairs(:, 2));
     info.crossCovariance = (left .* probability.') * right.';
-end
-end
-
-function checkCovariance(C, dimension, requirePositive)
-validateattributes(C, {'double'}, {'size', [dimension, dimension], 'real', 'finite'});
-tolerance = 64 * eps(max(1, norm(C, 'fro')));
-if norm(C - C.', 'fro') > tolerance || min(eig((C + C.') / 2)) < -tolerance
-    error('ch10:Covariance', 'Covariances must be symmetric positive semidefinite.');
-end
-if requirePositive
-    [~, flag] = chol(C);
-    if flag ~= 0
-        error('ch10:Covariance', 'Measurement covariance must be positive definite.');
-    end
 end
 end

@@ -16,14 +16,15 @@ We start with the tracking problem and then study filters in historical order. F
 | [9](chapters/09-multiple-hypothesis-tracking.md) | Multiple hypothesis tracking | We keep competing association histories for two cyclists and use later reports to update their probabilities. |
 | [10](chapters/10-the-joint-probabilistic-data-association-filter.md) | Joint probabilistic data association | We sum joint assignments to find the probability of each track–report link and study why nearby tracks can draw together. |
 | [11](chapters/11-integrated-probabilistic-data-association.md) | Track existence | We use integrated probabilistic data association (IPDA) to estimate whether a rider is present and where the rider is, given presence. |
+| [12](chapters/12-joint-integrated-probabilistic-data-association.md) | Joint track existence | We use joint integrated probabilistic data association (JIPDA) to update two tentative tracks that compete for the same report. |
 
-**Planned chapters** will examine how tentative tracks compete for reports and how to estimate the number of objects as they enter or leave a scene.
+**Planned chapters** will examine how to track a changing number of objects as new riders enter the scene and others leave.
 
 The [optional reading](#optional-reading) includes study resources, a data association exercise, a guided paper discussion, and a reusable reading template.
 
 ## Reading path
 
-Select a diagram to open its PDF, or [compare the ten recursions from Chapters 2–11 in one PDF](assets/diagrams/tracking-filter-recursions.pdf).
+Select a diagram to open its PDF, or [compare the eleven recursions from Chapters 2–12 in one PDF](assets/diagrams/tracking-filter-recursions.pdf).
 
 ### [Chapter 1 · Understanding the Tracking Problem](chapters/01-understanding-the-tracking-problem.md)
 
@@ -150,6 +151,18 @@ We derive the existence and state updates for a tentative track. A hand calculat
 </p>
 
 [Run the MATLAB experiments](examples/ch11_ipda.m) · [Three experiment figures (PDF)](assets/ch11-ipda.pdf)
+
+### [Chapter 12 · Joint Integrated Probabilistic Data Association](chapters/12-joint-integrated-probabilistic-data-association.md)
+
+We derive the joint existence and association update for two tentative tracks. A hand calculation shows how one report changes the probability of zero, one or two riders. Paired MATLAB experiments measure how often two separate filters give high existence probabilities to both tracks when only one rider is present.
+
+<p align="center">
+  <a href="assets/diagrams/ch12-joint-integrated-probabilistic-data-association.pdf">
+    <img src="assets/diagrams/ch12-joint-integrated-probabilistic-data-association.png" width="65%" alt="JIPDA scores exclusive assignments, splits each unassigned track into absent and missed cases, and updates its existence probability and conditional state.">
+  </a>
+</p>
+
+[Run the MATLAB experiments](examples/ch12_jipda.m) · [Three experiment figures (PDF)](assets/ch12-jipda.pdf)
 
 ## Optional reading
 

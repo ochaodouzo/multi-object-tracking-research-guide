@@ -161,4 +161,4 @@ The [tests](../tests/test_ch11_ipda.m) reconstruct the event probabilities from 
 
 **Next question.** Suppose two tentative tracks compete for the same point. How can we update both existence probabilities while assigning that point to at most one rider?
 
-[Previous · The Joint Probabilistic Data Association Filter](10-the-joint-probabilistic-data-association-filter.md) · [Back to the guide](../README.md)
+[Previous · The Joint Probabilistic Data Association Filter](10-the-joint-probabilistic-data-association-filter.md) · [Next · Joint Integrated Probabilistic Data Association](12-joint-integrated-probabilistic-data-association.md) · [Back to the guide](../README.md)
