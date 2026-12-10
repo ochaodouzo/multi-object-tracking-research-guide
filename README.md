@@ -18,14 +18,15 @@ We start with the tracking problem and then study filters in historical order. F
 | [11](chapters/11-integrated-probabilistic-data-association.md) | Track existence | We use integrated probabilistic data association (IPDA) to estimate whether a rider is present and where the rider is, given presence. |
 | [12](chapters/12-joint-integrated-probabilistic-data-association.md) | Joint track existence | We use joint integrated probabilistic data association (JIPDA) to update two tentative tracks that compete for the same report. |
 | [13](chapters/13-the-probability-hypothesis-density-filter.md) | Population intensity | We use the probability hypothesis density (PHD) filter to estimate how many riders occupy each part of a route as riders enter and leave. |
+| [14](chapters/14-the-gaussian-mixture-phd-filter.md) | Gaussian mixture PHD | We represent population intensity over continuous states and examine how merging components affects estimated counts and positions. |
 
-**Planned chapters** will explore how to represent population intensity in continuous space and how to estimate the distribution of the number of objects.
+**Planned chapters** will explore how to estimate the distribution of the number of objects alongside their spatial intensity.
 
 The [optional reading](#optional-reading) includes study resources, a data association exercise, a guided paper discussion, and a reusable reading template.
 
 ## Reading path
 
-Select a diagram to open its PDF, or [compare the twelve recursions from Chapters 2–13 in one PDF](assets/diagrams/tracking-filter-recursions.pdf).
+Select a diagram to open its PDF, or [compare the thirteen recursions from Chapters 2–14 in one PDF](assets/diagrams/tracking-filter-recursions.pdf).
 
 ### [Chapter 1 · Understanding the Tracking Problem](chapters/01-understanding-the-tracking-problem.md)
 
@@ -176,6 +177,18 @@ We derive the PHD filter and show how to read the expected rider count from its 
 </p>
 
 [Run the MATLAB experiments](examples/ch13_phd.m) · [Three experiment figures (PDF)](assets/ch13-phd.pdf)
+
+### [Chapter 14 · The Gaussian Mixture PHD Filter](chapters/14-the-gaussian-mixture-phd-filter.md)
+
+We derive the GM-PHD recursion and calculate how a single report updates two Gaussian components. MATLAB experiments show which moments a merge preserves and how a wide merge can obscure two nearby riders even when the expected count barely changes.
+
+<p align="center">
+  <a href="assets/diagrams/ch14-gaussian-mixture-phd-filter.pdf">
+    <img src="assets/diagrams/ch14-gaussian-mixture-phd-filter.png" width="65%" alt="GM-PHD predicts a mixture of survivors and births, creates one Kalman-updated copy per component and report, then prunes, merges and caps the mixture.">
+  </a>
+</p>
+
+[Run the MATLAB experiments](examples/ch14_gmphd.m) · [Three experiment figures (PDF)](assets/ch14-gmphd.pdf)
 
 ## Optional reading
 

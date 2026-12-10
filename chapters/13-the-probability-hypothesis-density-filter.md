@@ -154,4 +154,4 @@ The [tests](../tests/test_ch13_phd.m) independently enumerate two-cell Poisson p
 
 **Next question.** How can we represent an intensity over continuous position and velocity without dividing every axis into fine cells?
 
-[Previous · Joint Integrated Probabilistic Data Association](12-joint-integrated-probabilistic-data-association.md) · [Back to the guide](../README.md)
+[Previous · Joint Integrated Probabilistic Data Association](12-joint-integrated-probabilistic-data-association.md) · [Next · The Gaussian Mixture PHD Filter](14-the-gaussian-mixture-phd-filter.md) · [Back to the guide](../README.md)
