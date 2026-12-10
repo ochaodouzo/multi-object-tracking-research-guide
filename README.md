@@ -14,14 +14,15 @@ We start with the tracking problem and then study filters in historical order. F
 | [7](chapters/07-the-gaussian-sum-filter.md) | Gaussian sum filtering | We use the Gaussian sum filter (GSF) to track several plausible positions for one object. |
 | [8](chapters/08-the-probabilistic-data-association-filter.md) | Data association | We use the probabilistic data association filter (PDAF) to estimate which report, if any, belongs to a single track in clutter. |
 | [9](chapters/09-multiple-hypothesis-tracking.md) | Multiple hypothesis tracking | We keep competing association histories for two cyclists and use later reports to update their probabilities. |
+| [10](chapters/10-the-joint-probabilistic-data-association-filter.md) | Joint probabilistic data association | We sum joint assignments to find the probability of each track–report link and study why nearby tracks can draw together. |
 
-**Planned chapters** will examine how to combine joint assignments and how to estimate the number of objects as they enter or leave a scene.
+**Planned chapters** will examine how missed detections change the probability that a track still exists and how to estimate the number of objects as they enter or leave a scene.
 
 The [optional reading](#optional-reading) includes study resources, a data association exercise, a guided paper discussion, and a reusable reading template.
 
 ## Reading path
 
-Select a diagram to open its PDF, or [compare the eight recursions from Chapters 2–9 in one PDF](assets/diagrams/tracking-filter-recursions.pdf).
+Select a diagram to open its PDF, or [compare the nine recursions from Chapters 2–10 in one PDF](assets/diagrams/tracking-filter-recursions.pdf).
 
 ### [Chapter 1 · Understanding the Tracking Problem](chapters/01-understanding-the-tracking-problem.md)
 
@@ -124,6 +125,18 @@ We build a two-scan hypothesis tree and calculate the probability of each associ
 </p>
 
 [Run the MATLAB experiment](examples/ch09_mht.m) · [Three figures in one PDF](assets/ch09-mht.pdf)
+
+### [Chapter 10 · The Joint Probabilistic Data Association Filter](chapters/10-the-joint-probabilistic-data-association-filter.md)
+
+We derive the joint probabilistic data association filter and work through seven feasible assignments by hand. MATLAB experiments compare JPDAF, GNN and MHT on the same crossing. A parallel-lane example shows how uncertain assignments can draw two track estimates together.
+
+<p align="center">
+  <a href="assets/diagrams/ch10-joint-probabilistic-data-association-filter.pdf">
+    <img src="assets/diagrams/ch10-joint-probabilistic-data-association-filter.png" width="65%" alt="JPDA scores feasible assignments for both tracks, sums the event probabilities for each track–report link and uses those weights to update each track’s mean and covariance.">
+  </a>
+</p>
+
+[Run the MATLAB experiments](examples/ch10_jpdaf.m) · [Three experiment figures (PDF)](assets/ch10-jpdaf.pdf)
 
 ## Optional reading
 

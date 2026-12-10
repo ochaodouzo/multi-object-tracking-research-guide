@@ -176,4 +176,4 @@ The [tests](../tests/test_ch09_mht.m) reconstruct the four leaf probabilities in
 
 **Next question.** Given all feasible joint assignments for one scan, how can we calculate the probability that a particular report belongs to a particular track?
 
-[Previous · The Probabilistic Data Association Filter](08-the-probabilistic-data-association-filter.md) · [Back to the guide](../README.md)
+[Previous · The Probabilistic Data Association Filter](08-the-probabilistic-data-association-filter.md) · [Next · The Joint Probabilistic Data Association Filter](10-the-joint-probabilistic-data-association-filter.md) · [Back to the guide](../README.md)

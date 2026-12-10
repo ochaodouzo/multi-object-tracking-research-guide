@@ -46,14 +46,14 @@ for k = 1:n
     % A coordinate-based order makes exact ties reproducible after shuffling.
     [rows, order] = sortrows(Z.');
     Z = rows.';
-    [pairs, clutter] = scanAssignments(Z, c);
+    [pairs, clutter] = twoTrackAssignments(Z, c);
     nParents = numel(logWeight);
     scores = zeros(size(pairs, 1), nParents);
     options = cell(2, nParents);
     for p = 1:nParents
         factors = cell(1, 2);
         for t = 1:2
-            [options{t, p}, factors{t}] = trackOptions( ...
+            [options{t, p}, factors{t}] = trackReportOptions( ...
                 means(:, t, p), covariances(:, :, t, p), Z, c);
         end
         scores(:, p) = logWeight(p) + clutter ...
@@ -87,37 +87,4 @@ for k = 1:n
     out.retained(k) = count;
     out.estimate(:, :, k) = means(:, :, 1);
 end
-end
-
-function [pairs, clutter] = scanAssignments(Z, c)
-% Positive report indices must be distinct. Both cyclists can be missed.
-m = size(Z, 2);
-[a, b] = ndgrid(0:m, 0:m);
-legal = (a == 0) | (a ~= b);
-pairs = [a(legal), b(legal)];
-clutter = zeros(size(pairs, 1), 1);
-area = prod(c.clutterBox(:, 2) - c.clutterBox(:, 1));
-inside = all(Z >= c.clutterBox(:, 1) & Z <= c.clutterBox(:, 2), 1);
-logIntensity = log((c.clutterMean / area) * inside);
-for j = 1:m
-    unused = all(pairs ~= j, 2);
-    clutter(unused) = clutter(unused) + logIntensity(j);
-end
-end
-
-function [opt, logFactor] = trackOptions(previous, previousP, Z, c)
-% One prediction and one gain suffice for every report at this parent.
-m = c.F * previous;
-P = c.F * previousP * c.F.' + c.Q;
-innovation = Z - c.H * m;
-S = c.H * P * c.H.' + c.R;
-L = chol(S, 'lower');
-whitened = L \ innovation;
-logDensity = -log(2 * pi) - sum(log(diag(L))) - 0.5 * sum(whitened.^2, 1);
-logFactor = [log1p(-c.PD); log(c.PD) + logDensity.'];
-K = (P * c.H.') / S;
-opt.state = [m, m + K * innovation];
-B = eye(4) - K * c.H;
-updatedP = B * P * B.' + K * c.R * K.';
-opt.covariance = cat(3, P, (updatedP + updatedP.') / 2);
 end
