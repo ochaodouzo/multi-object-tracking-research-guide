@@ -405,4 +405,4 @@ The [tests](../tests/test_ch08_pdaf.m) reconstruct the probabilities from Poisso
 
 **Next question.** When two cyclists cross, how can we keep several mutually consistent association histories until later reports help distinguish them?
 
-[Previous · The Gaussian Sum Filter](07-the-gaussian-sum-filter.md) · [Back to the guide](../README.md) · [Study resources](../resources/README.md)
+[Previous · The Gaussian Sum Filter](07-the-gaussian-sum-filter.md) · [Next · Multiple Hypothesis Tracking](09-multiple-hypothesis-tracking.md) · [Back to the guide](../README.md) · [Study resources](../resources/README.md)

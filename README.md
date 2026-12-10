@@ -13,8 +13,9 @@ We start with the tracking problem and then study filters in historical order. F
 | [5](chapters/05-the-extended-kalman-filter.md) and [6](chapters/06-the-iterated-extended-kalman-filter.md) | Nonlinear filtering | We derive the extended Kalman filter (EKF) and examine when the iterated EKF improves a measurement update. |
 | [7](chapters/07-the-gaussian-sum-filter.md) | Gaussian sum filtering | We use the Gaussian sum filter (GSF) to track several plausible positions for one object. |
 | [8](chapters/08-the-probabilistic-data-association-filter.md) | Data association | We use the probabilistic data association filter (PDAF) to estimate which report, if any, belongs to a single track in clutter. |
+| [9](chapters/09-multiple-hypothesis-tracking.md) | Multiple hypothesis tracking | We keep competing association histories for two cyclists and use later reports to update their probabilities. |
 
-**Planned chapters** will extend data association to multiple tracks. We will study how to maintain object identities and estimate the number of objects despite missed detections and false alarms.
+**Planned chapters** will examine how to combine joint assignments and how to estimate the number of objects as they enter or leave a scene.
 
 The [optional reading](#optional-reading) includes study resources, a data association exercise, a guided paper discussion, and a reusable reading template.
 
@@ -111,6 +112,18 @@ We derive the probabilistic data association filter (PDAF) for a single track in
 </p>
 
 [Run the MATLAB experiments](examples/ch08_pdaf.m) · [Four figures in one PDF](assets/ch08-pdaf.pdf)
+
+### [Chapter 9 · Multiple Hypothesis Tracking](chapters/09-multiple-hypothesis-tracking.md)
+
+We build a two-scan hypothesis tree and calculate the probability of each association history. A paired MATLAB experiment compares GNN and MHT as two cyclists cross. We count identity exchanges and measure how many histories each tracker retains.
+
+<p align="center">
+  <a href="assets/ch09-hypothesis-tree.pdf">
+    <img src="assets/ch09-hypothesis-tree.png" width="65%" alt="A two-scan tree. The most probable path after the second scan starts from the less likely pairing at the first scan.">
+  </a>
+</p>
+
+[Run the MATLAB experiment](examples/ch09_mht.m) · [Three figures in one PDF](assets/ch09-mht.pdf)
 
 ## Optional reading
 
