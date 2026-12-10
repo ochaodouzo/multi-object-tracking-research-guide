@@ -21,7 +21,7 @@ The [optional reading](#optional-reading) includes study resources, a data assoc
 
 ## Reading path
 
-Select a diagram to open its PDF, or [compare the seven recursions from Chapters 2–8 in one PDF](assets/diagrams/tracking-filter-recursions.pdf).
+Select a diagram to open its PDF, or [compare the eight recursions from Chapters 2–9 in one PDF](assets/diagrams/tracking-filter-recursions.pdf).
 
 ### [Chapter 1 · Understanding the Tracking Problem](chapters/01-understanding-the-tracking-problem.md)
 
@@ -118,8 +118,8 @@ We derive the probabilistic data association filter (PDAF) for a single track in
 We build a two-scan hypothesis tree and calculate the probability of each association history. A paired MATLAB experiment compares GNN and MHT as two cyclists cross. We count identity exchanges and measure how many histories each tracker retains.
 
 <p align="center">
-  <a href="assets/ch09-hypothesis-tree.pdf">
-    <img src="assets/ch09-hypothesis-tree.png" width="65%" alt="A two-scan tree. The most probable path after the second scan starts from the less likely pairing at the first scan.">
+  <a href="assets/diagrams/ch09-multiple-hypothesis-tracking.pdf">
+    <img src="assets/diagrams/ch09-multiple-hypothesis-tracking.png" width="65%" alt="Two feasible assignments extend the same parent into distinct children. MHT ranks child weights across all parents and carries the surviving histories into the next scan.">
   </a>
 </p>
 

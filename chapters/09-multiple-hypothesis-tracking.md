@@ -2,7 +2,9 @@
 
 This chapter follows two cyclists through a crossing. We build a tree of possible measurement assignments and use Bayes' rule to update the probability of each history. We calculate a two-scan example by hand. In MATLAB, we compare immediate and delayed association decisions on the same noisy reports.
 
-[Run the MATLAB experiment](../examples/ch09_mht.m) · [Hypothesis tree (PDF)](../assets/ch09-hypothesis-tree.pdf) · [Three figures in one PDF](../assets/ch09-mht.pdf)
+[![Two feasible assignments extend the same parent into distinct children. MHT ranks child weights across all parents and carries the surviving histories into the next scan.](../assets/diagrams/ch09-multiple-hypothesis-tracking.png)](../assets/diagrams/ch09-multiple-hypothesis-tracking.pdf)
+
+[Diagram (PDF)](../assets/diagrams/ch09-multiple-hypothesis-tracking.pdf) · [Run the MATLAB experiment](../examples/ch09_mht.m) · [Hypothesis tree (PDF)](../assets/ch09-hypothesis-tree.pdf) · [Three experiment figures (PDF)](../assets/ch09-mht.pdf)
 
 ## 9.1 From a single assignment to a history
 
