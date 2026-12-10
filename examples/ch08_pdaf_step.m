@@ -6,6 +6,8 @@ function [state, P, info] = ch08_pdaf_step(previous, previousP, reports, c, meth
 %   only a preidentified target report or []. 'NoSpread' is an ablation.
 %   INFO.beta has one entry per input column, including zeros for exclusions.
 %   INFO.beta0 is the weight on the unchanged prediction.
+%   For PDAF and NoSpread, INFO.logEvidenceRatio compares the validated
+%   scan under target presence with the same scan under clutter alone.
 
 arguments
     previous (4, 1) double {mustBeReal, mustBeFinite}
@@ -55,6 +57,8 @@ A = eye(4) - [K, zeros(4, 2)];
 conditionalP = A * priorP * A.' + K * c.R * K.';
 weights = zeros(size(d2));
 beta0 = 1;
+logNoHit = log1p(-c.PD * c.PG);
+logEvidenceRatio = logNoHit;
 if any(selected)
     if method == "Known" || method == "NNKF"
         candidates = find(selected);
@@ -65,9 +69,12 @@ if any(selected)
         % The gate probability enters the null event only. Use the full
         % untruncated Gaussian density for each validated measurement.
         logScale = log(c.PD) - log(c.lambda) - log(2 * pi) - sum(log(diag(L)));
-        logs = [log1p(-c.PD * c.PG), logScale - 0.5 * d2(selected)];
-        probabilities = exp(logs - max(logs));
-        probabilities = probabilities / sum(probabilities);
+        logs = [logNoHit, logScale - 0.5 * d2(selected)];
+        peak = max(logs);
+        scaled = exp(logs - peak);
+        total = sum(scaled);
+        probabilities = scaled / total;
+        logEvidenceRatio = peak + log(total);
         beta0 = probabilities(1);
         weights(selected) = probabilities(2:end);
     end
@@ -105,6 +112,9 @@ if nargout > 2
     info.combined = combined;
     info.conditionalP = conditionalP;
     info.spread = spread;
+    if method == "PDAF" || method == "NoSpread"
+        info.logEvidenceRatio = logEvidenceRatio;
+    end
 end
 end
 

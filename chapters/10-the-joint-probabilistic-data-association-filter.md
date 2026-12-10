@@ -176,4 +176,4 @@ The [tests](../tests/test_ch10_jpdaf.m) compare the per-track moments with an in
 
 **Next question.** Both tracks have been assumed to exist throughout the ride. How could repeated misses change our probability that a track still exists?
 
-[Previous · Multiple Hypothesis Tracking](09-multiple-hypothesis-tracking.md) · [Back to the guide](../README.md)
+[Previous · Multiple Hypothesis Tracking](09-multiple-hypothesis-tracking.md) · [Next · Integrated Probabilistic Data Association](11-integrated-probabilistic-data-association.md) · [Back to the guide](../README.md)

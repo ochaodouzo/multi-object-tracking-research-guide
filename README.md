@@ -15,14 +15,15 @@ We start with the tracking problem and then study filters in historical order. F
 | [8](chapters/08-the-probabilistic-data-association-filter.md) | Data association | We use the probabilistic data association filter (PDAF) to estimate which report, if any, belongs to a single track in clutter. |
 | [9](chapters/09-multiple-hypothesis-tracking.md) | Multiple hypothesis tracking | We keep competing association histories for two cyclists and use later reports to update their probabilities. |
 | [10](chapters/10-the-joint-probabilistic-data-association-filter.md) | Joint probabilistic data association | We sum joint assignments to find the probability of each track–report link and study why nearby tracks can draw together. |
+| [11](chapters/11-integrated-probabilistic-data-association.md) | Track existence | We use integrated probabilistic data association (IPDA) to estimate whether a rider is present and where the rider is, given presence. |
 
-**Planned chapters** will examine how missed detections change the probability that a track still exists and how to estimate the number of objects as they enter or leave a scene.
+**Planned chapters** will examine how tentative tracks compete for reports and how to estimate the number of objects as they enter or leave a scene.
 
 The [optional reading](#optional-reading) includes study resources, a data association exercise, a guided paper discussion, and a reusable reading template.
 
 ## Reading path
 
-Select a diagram to open its PDF, or [compare the nine recursions from Chapters 2–10 in one PDF](assets/diagrams/tracking-filter-recursions.pdf).
+Select a diagram to open its PDF, or [compare the ten recursions from Chapters 2–11 in one PDF](assets/diagrams/tracking-filter-recursions.pdf).
 
 ### [Chapter 1 · Understanding the Tracking Problem](chapters/01-understanding-the-tracking-problem.md)
 
@@ -137,6 +138,18 @@ We derive the joint probabilistic data association filter and work through seven
 </p>
 
 [Run the MATLAB experiments](examples/ch10_jpdaf.m) · [Three experiment figures (PDF)](assets/ch10-jpdaf.pdf)
+
+### [Chapter 11 · Integrated Probabilistic Data Association](chapters/11-integrated-probabilistic-data-association.md)
+
+We derive the existence and state updates for a tentative track. A hand calculation shows how conditioning on presence changes an association probability. MATLAB experiments compare four empty scans with a known sensor outage and measure how often clutter confirms a false track.
+
+<p align="center">
+  <a href="assets/diagrams/ch11-integrated-probabilistic-data-association.pdf">
+    <img src="assets/diagrams/ch11-integrated-probabilistic-data-association.png" width="65%" alt="IPDA uses the likelihood ratio of the validated reports to update track existence. The same event weights update the state conditional on presence.">
+  </a>
+</p>
+
+[Run the MATLAB experiments](examples/ch11_ipda.m) · [Three experiment figures (PDF)](assets/ch11-ipda.pdf)
 
 ## Optional reading
 
