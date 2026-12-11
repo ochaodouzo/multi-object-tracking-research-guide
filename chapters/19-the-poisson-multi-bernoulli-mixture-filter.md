@@ -162,4 +162,4 @@ The code uses base MATLAB. Supply report bin indices to the scan function. For e
 
 **Next question.** Can we replace the mixture of association histories with a single multi-Bernoulli distribution while retaining the undetected PPP? Which dependencies change when two tracks compete for one report?
 
-[Previous · The Labeled Multi-Bernoulli Filter](18-the-labeled-multi-bernoulli-filter.md) · [Back to the guide](../README.md)
+[Previous · The Labeled Multi-Bernoulli Filter](18-the-labeled-multi-bernoulli-filter.md) · [Next · The Poisson Multi-Bernoulli Filter](20-the-poisson-multi-bernoulli-filter.md) · [Back to the guide](../README.md)

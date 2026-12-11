@@ -24,14 +24,15 @@ We start with the tracking problem and then study filters in historical order. F
 | [17](chapters/17-the-delta-glmb-filter.md) | Labeled sets and association histories | We track which labels are present and which reports they generated. We use a later scan to revisit an earlier assignment. |
 | [18](chapters/18-the-labeled-multi-bernoulli-filter.md) | Labeled multi-Bernoulli filtering | We sum joint assignments to update each label. We examine which count and state probabilities survive the independent-label approximation. |
 | [19](chapters/19-the-poisson-multi-bernoulli-mixture-filter.md) | Undetected riders and first reports | We update the undetected Poisson population and weigh a report as an old-track detection, a first detection or clutter. |
+| [20](chapters/20-the-poisson-multi-bernoulli-filter.md) | Track-oriented Poisson multi-Bernoulli filtering | We keep each track marginal and measure how independence changes count and crossing probabilities. |
 
-**Looking ahead**, we will examine how approximating the mixture with a single multi-Bernoulli changes the dependence between tracks.
+**Looking ahead**, we will estimate the set of rider trajectories, including when each rider entered and which earlier positions belong to the same journey.
 
 The [optional reading](#optional-reading) includes study resources, a data association exercise, a guided paper discussion, and a reusable reading template.
 
 ## Reading path
 
-Select a diagram to open its PDF, or [compare the eighteen recursions from Chapters 2–19 in one PDF](assets/diagrams/tracking-filter-recursions.pdf).
+Select a diagram to open its PDF, or [compare the nineteen recursions from Chapters 2–20 in one PDF](assets/diagrams/tracking-filter-recursions.pdf).
 
 ### [Chapter 1 · Understanding the Tracking Problem](chapters/01-understanding-the-tracking-problem.md)
 
@@ -254,6 +255,18 @@ We derive the PMBM update for undetected riders and existing tracks. We calculat
 </p>
 
 [Run the MATLAB experiments](examples/ch19_pmbm.m) · [Three experiment figures (PDF)](assets/ch19-pmbm.pdf)
+
+### [Chapter 20 · The Poisson Multi-Bernoulli Filter](chapters/20-the-poisson-multi-bernoulli-filter.md)
+
+We derive the track-oriented PMB update and show why it preserves the expected count in every road segment. A hand calculation and two crossing tracks reveal what happens to joint probabilities. MATLAB experiments compare one-step projection with six recursive updates.
+
+<p align="center">
+  <a href="assets/diagrams/ch20-poisson-multi-bernoulli-filter.pdf">
+    <img src="assets/diagrams/ch20-poisson-multi-bernoulli-filter.png" width="65%" alt="The undetected Poisson population passes directly to the output. The filter averages existing and report-born track branches, then takes the product of their marginals.">
+  </a>
+</p>
+
+[Run the MATLAB experiments](examples/ch20_pmb.m) · [Three experiment figures (PDF)](assets/ch20-pmb.pdf)
 
 ## Optional reading
 

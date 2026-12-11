@@ -1,4 +1,4 @@
-function [post, info] = ch19_pmbm_step(prior, model, reportBins)
+function [post, info, usedByOld] = ch19_pmbm_step(prior, model, reportBins)
 %CH19_PMBM_STEP Exact point-target PMBM scan on a finite grid of road cells.
 %   prior.undetected is a column of Poisson means. Each element of
 %   prior.hypotheses has a normalized weight and a mass matrix. A column
@@ -8,6 +8,8 @@ function [post, info] = ch19_pmbm_step(prior, model, reportBins)
 %   and report bin. reportBins lists individual reports, including repeats.
 %   info.sourceProbability has one column per report. Its rows give the
 %   probabilities of an old track, a first detection, and clutter.
+%   usedByOld(h,j) is true when child h assigns report j to an old track.
+%   Its unused reports supply new mass columns in report-index order.
 %
 %   Garcia-Fernandez et al., IEEE TAES, 2018, Sec. III-B to III-D.
 %   https://doi.org/10.1109/TAES.2018.2805153
@@ -48,9 +50,9 @@ for h = 1:numel(hypotheses)
     hypotheses(h).weight = weights(h);
 end
 post.hypotheses = hypotheses;
-used = vertcat(oldUse{:});
-oldProb = weights.'*used;
-freeProb = weights.'*(~used);
+usedByOld = vertcat(oldUse{:});
+oldProb = weights.'*usedByOld;
+freeProb = weights.'*(~usedByOld);
 info.sourceProbability = [oldProb; freeProb.*newExistence; freeProb.*(1-newExistence)];
 info.predictedUndetected = predicted;
 info.firstRate = firstRate;
