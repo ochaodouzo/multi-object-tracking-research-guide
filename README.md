@@ -23,14 +23,15 @@ We start with the tracking problem and then study filters in historical order. F
 | [16](chapters/16-the-multi-bernoulli-filter.md) | Multi-Bernoulli filtering | We give each candidate an existence probability and a location distribution. We compare the original and cardinality-balanced updates with exact Bayes. |
 | [17](chapters/17-the-delta-glmb-filter.md) | Labeled sets and association histories | We track which labels are present and which reports they generated. We use a later scan to revisit an earlier assignment. |
 | [18](chapters/18-the-labeled-multi-bernoulli-filter.md) | Labeled multi-Bernoulli filtering | We sum joint assignments to update each label. We examine which count and state probabilities survive the independent-label approximation. |
+| [19](chapters/19-the-poisson-multi-bernoulli-mixture-filter.md) | Undetected riders and first reports | We update the undetected Poisson population and weigh a report as an old-track detection, a first detection or clutter. |
 
-**Looking ahead**, we will examine how to represent riders who may be on the road before their first detection.
+**Looking ahead**, we will examine how approximating the mixture with a single multi-Bernoulli changes the dependence between tracks.
 
 The [optional reading](#optional-reading) includes study resources, a data association exercise, a guided paper discussion, and a reusable reading template.
 
 ## Reading path
 
-Select a diagram to open its PDF, or [compare the seventeen recursions from Chapters 2–18 in one PDF](assets/diagrams/tracking-filter-recursions.pdf).
+Select a diagram to open its PDF, or [compare the eighteen recursions from Chapters 2–19 in one PDF](assets/diagrams/tracking-filter-recursions.pdf).
 
 ### [Chapter 1 · Understanding the Tracking Problem](chapters/01-understanding-the-tracking-problem.md)
 
@@ -241,6 +242,18 @@ We derive the LMB prediction and show how a joint measurement update becomes one
 </p>
 
 [Run the MATLAB experiments](examples/ch18_lmb.m) · [Three experiment figures (PDF)](assets/ch18-lmb.pdf)
+
+### [Chapter 19 · The Poisson Multi-Bernoulli Mixture Filter](chapters/19-the-poisson-multi-bernoulli-mixture-filter.md)
+
+We derive the PMBM update for undetected riders and existing tracks. We calculate the probability that a first report came from a rider, then show how an old track changes the answer. MATLAB experiments compare three report origins and check the posterior count distribution over eight scans.
+
+<p align="center">
+  <a href="assets/diagrams/ch19-poisson-multi-bernoulli-mixture-filter.pdf">
+    <img src="assets/diagrams/ch19-poisson-multi-bernoulli-mixture-filter.png" width="65%" alt="The undetected Poisson intensity continues into the next scan. First detections and old tracks contribute different scores to the global association hypotheses.">
+  </a>
+</p>
+
+[Run the MATLAB experiments](examples/ch19_pmbm.m) · [Three experiment figures (PDF)](assets/ch19-pmbm.pdf)
 
 ## Optional reading
 

@@ -152,4 +152,4 @@ The examples use base MATLAB. The [tests](../tests/test_ch18_lmb.m) also cover p
 
 **Next question.** How can a filter represent riders who may already be on the road but have never generated a detection?
 
-[Previous · The Delta-GLMB Filter](17-the-delta-glmb-filter.md) · [Back to the guide](../README.md)
+[Previous · The Delta-GLMB Filter](17-the-delta-glmb-filter.md) · [Next · The Poisson Multi-Bernoulli Mixture Filter](19-the-poisson-multi-bernoulli-mixture-filter.md) · [Back to the guide](../README.md)
