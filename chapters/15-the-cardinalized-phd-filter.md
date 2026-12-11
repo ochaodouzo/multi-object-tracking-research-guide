@@ -177,4 +177,4 @@ The [tests](../tests/test_ch15_cphd.m) independently enumerate rider occupancies
 
 **Next question.** How can we keep a separate existence probability and state distribution for each possible rider?
 
-[Previous · The Gaussian Mixture PHD Filter](14-the-gaussian-mixture-phd-filter.md) · [Back to the guide](../README.md)
+[Previous · The Gaussian Mixture PHD Filter](14-the-gaussian-mixture-phd-filter.md) · [Next · The Multi-Bernoulli Filter](16-the-multi-bernoulli-filter.md) · [Back to the guide](../README.md)

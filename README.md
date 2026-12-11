@@ -20,14 +20,15 @@ We start with the tracking problem and then study filters in historical order. F
 | [13](chapters/13-the-probability-hypothesis-density-filter.md) | Population intensity | We use the probability hypothesis density (PHD) filter to estimate how many riders occupy each part of a route as riders enter and leave. |
 | [14](chapters/14-the-gaussian-mixture-phd-filter.md) | Gaussian mixture PHD | We represent population intensity over continuous states and examine how merging components affects estimated counts and positions. |
 | [15](chapters/15-the-cardinalized-phd-filter.md) | Cardinalized PHD | We update the probability of each possible count alongside the spatial intensity and test how assumptions about arriving riders affect both. |
+| [16](chapters/16-the-multi-bernoulli-filter.md) | Multi-Bernoulli filtering | We give each candidate an existence probability and a location distribution. We compare the original and cardinality-balanced updates with exact Bayes. |
 
-**Planned chapters** will explore multi-Bernoulli filters, which keep an existence probability and a state distribution for each possible object.
+**Looking ahead**, we will examine how a filter can carry a rider's identity across scans when several associations remain plausible.
 
 The [optional reading](#optional-reading) includes study resources, a data association exercise, a guided paper discussion, and a reusable reading template.
 
 ## Reading path
 
-Select a diagram to open its PDF, or [compare the fourteen recursions from Chapters 2–15 in one PDF](assets/diagrams/tracking-filter-recursions.pdf).
+Select a diagram to open its PDF, or [compare the fifteen recursions from Chapters 2–16 in one PDF](assets/diagrams/tracking-filter-recursions.pdf).
 
 ### [Chapter 1 · Understanding the Tracking Problem](chapters/01-understanding-the-tracking-problem.md)
 
@@ -202,6 +203,18 @@ We derive how CPHD updates the count distribution and the intensity from the sam
 </p>
 
 [Run the MATLAB experiments](examples/ch15_cphd.m) · [Three experiment figures (PDF)](assets/ch15-cphd.pdf)
+
+### [Chapter 16 · The Multi-Bernoulli Filter](chapters/16-the-multi-bernoulli-filter.md)
+
+We derive the MeMBer and CBMeMBer updates for riders whose presence is uncertain. A one-report calculation shows why the expected count can be correct even when the count distribution is wrong. MATLAB experiments compare both filters with exact Bayes over ten scans.
+
+<p align="center">
+  <a href="assets/diagrams/ch16-multi-bernoulli-filter.pdf">
+    <img src="assets/diagrams/ch16-multi-bernoulli-filter.png" width="65%" alt="MeMBer and CBMeMBer keep one legacy component per candidate and one component per report. They use different weights to update existence and location.">
+  </a>
+</p>
+
+[Run the MATLAB experiments](examples/ch16_member.m) · [Three experiment figures (PDF)](assets/ch16-member.pdf)
 
 ## Optional reading
 
