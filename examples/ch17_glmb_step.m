@@ -22,10 +22,7 @@ end
 if maxHypotheses ~= fix(maxHypotheses)
     error('ch17:InvalidCap','Use a positive integer cap or Inf.');
 end
-[cells, labels, bins] = checkModel(model);
-if any(reportBins > bins)
-    error('ch17:InvalidBin','A report lies outside the sensor bins.');
-end
+[cells, labels] = checkLabeledCellModel(model);
 empty = struct('weight',1,'spatial',zeros(cells,labels),'history',zeros(labels,0));
 if isequal(previous,[])
     previous = empty;
@@ -33,27 +30,15 @@ end
 [scan, couldSurvive] = checkParents(previous,cells,model.birthScan);
 birth = model.birthScan == scan;
 possible = couldSurvive | (birth & model.birthExistence > 0);
-maps = associationMaps(labels,numel(reportBins),possible);
-% Multiply clutter intensities for unused reports. This also handles a
-% clutter-free bin without dividing target likelihoods by zero.
-logClutter = zeros(size(maps,1),1);
-for j = 1:numel(reportBins)
-    unused = ~any(maps == j,2);
-    logClutter(unused) = logClutter(unused) + log(model.clutter(reportBins(j)));
-end
-available = isfinite(logClutter);
-maps = maps(available,:);
-logClutter = logClutter(available);
-options = numel(reportBins) + 2;
-indices = maps + 2 + (0:labels-1)*options;
-psi = [1-model.detection, model.detection .* model.response(reportBins,:).'];
+events = labeledScanEvents(reportBins,model,possible);
 scores = cell(numel(previous),1);
 parentIndex = cell(size(scores));
 mapIndex = cell(size(scores));
 shapes = cell(size(scores));
 for h = 1:numel(previous)
-    [local,shapes{h}] = labelOptions(previous(h).spatial,model,birth,psi);
-    value = log(previous(h).weight) + logClutter + sum(reshape(log(local(indices)),size(maps)),2);
+    priorMass = previous(h).spatial;
+    absent = double(~any(priorMass,1)).';
+    [value,shapes{h}] = labeledEventScores(priorMass,absent,model,birth,events,previous(h).weight);
     feasible = isfinite(value);
     scores{h} = value(feasible);
     mapIndex{h} = find(feasible);
@@ -75,16 +60,15 @@ for j = 1:kept
     h = parentIndex(order(j));
     event = mapIndex(order(j));
     post(j).weight = weights(j);
-    post(j).spatial = shapes{h}(:,indices(event,:));
-    post(j).history = [previous(h).history, maps(event,:).'];
+    post(j).spatial = shapes{h}(:,events.indices(event,:));
+    post(j).history = [previous(h).history, events.maps(event,:).'];
 end
 if nargout > 1
     info.scan = scan;
     info.expanded = numel(scores);
     info.kept = kept;
     info.discardedMass = sum(scaled(kept+1:end)) / total;
-    multiplicity = accumarray(reportBins,ones(size(reportBins)),[bins,1]);
-    info.logEvidence = ordered(1) + log(total) - sum(model.clutter) - sum(gammaln(multiplicity+1));
+    info.logEvidence = ordered(1) + log(total) + events.logBinFactor;
     info.mass = zeros(cells,labels);
     info.countPmf = zeros(labels+1,1);
     for j = 1:kept
@@ -93,74 +77,6 @@ if nargout > 1
         info.mass = info.mass + weights(j)*post(j).spatial;
     end
     info.existence = sum(info.mass,1).';
-end
-end
-
-function [probability, spatial] = labelOptions(old,model,birth,psi)
-[cells,labels] = size(old);
-options = size(psi,2) + 1;
-probability = zeros(options,labels);
-spatial = zeros(cells,options*labels);
-for i = 1:labels
-    if birth(i)
-        predicted = model.birthExistence(i)*model.birthSpatial(:,i);
-        absent = 1-model.birthExistence(i);
-    elseif any(old(:,i))
-        page = min(i,size(model.transition,3));
-        predicted = model.transition(:,:,page) * (model.survival .* old(:,i));
-        absent = (1-model.survival).' * old(:,i);
-    else
-        probability(1,i) = 1;
-        continue
-    end
-    mass = predicted .* psi;
-    evidence = sum(mass,1);
-    probability(:,i) = [absent; evidence.'];
-    positive = evidence > 0;
-    columns = (i-1)*options + 1 + find(positive);
-    spatial(:,columns) = mass(:,positive) ./ reshape(evidence(positive),1,[]);
-end
-end
-
-function maps = associationMaps(labels,reports,possible)
-% Positive indices are exclusive. Absence and a miss can repeat freely.
-maps = -ones(1,labels);
-for i = find(possible).'
-    blocks = cell(reports+2,1);
-    for choice = -1:reports
-        choices = maps;
-        if choice > 0
-            choices = maps(~any(maps==choice,2),:);
-        end
-        choices(:,i) = choice;
-        blocks{choice+2} = choices;
-    end
-    maps = vertcat(blocks{:});
-end
-end
-
-function [cells,labels,bins] = checkModel(m)
-validateattributes(m.survival,{'double'},{'column','nonempty','real','>=',0,'<=',1});
-validateattributes(m.clutter,{'double'},{'column','nonempty','real','finite','nonnegative'});
-validateattributes(m.birthScan,{'double'},{'column','nonempty','real','finite','positive','integer'});
-cells = numel(m.survival);
-bins = numel(m.clutter);
-labels = numel(m.birthScan);
-validateattributes(m.detection,{'double'},{'size',[cells,1],'real','>=',0,'<=',1});
-validateattributes(m.birthExistence,{'double'},{'size',[labels,1],'real','>=',0,'<=',1});
-pages = size(m.transition,3);
-if pages ~= 1 && pages ~= labels
-    error('ch17:InvalidMotion','Supply one transition matrix or one per label.');
-end
-checkColumns(m.transition,[cells,cells,pages]);
-checkColumns(m.response,[bins,cells]);
-checkColumns(m.birthSpatial,[cells,labels]);
-end
-
-function checkColumns(matrix,expectedSize)
-validateattributes(matrix,{'double'},{'size',expectedSize,'real','finite','nonnegative'});
-if any(abs(sum(matrix,1)-1)>1e-12,'all')
-    error('ch17:InvalidDistribution','Probability columns must sum to one.');
 end
 end
 

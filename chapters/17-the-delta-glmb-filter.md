@@ -164,4 +164,4 @@ The examples use base MATLAB. In a history column, $-1$ denotes an absent label,
 
 **Next question.** How much of this joint posterior can we keep if we store only one existence probability and one state distribution per label?
 
-[Previous · The Multi-Bernoulli Filter](16-the-multi-bernoulli-filter.md) · [Back to the guide](../README.md)
+[Previous · The Multi-Bernoulli Filter](16-the-multi-bernoulli-filter.md) · [Next · The Labeled Multi-Bernoulli Filter](18-the-labeled-multi-bernoulli-filter.md) · [Back to the guide](../README.md)

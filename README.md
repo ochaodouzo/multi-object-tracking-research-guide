@@ -22,14 +22,15 @@ We start with the tracking problem and then study filters in historical order. F
 | [15](chapters/15-the-cardinalized-phd-filter.md) | Cardinalized PHD | We update the probability of each possible count alongside the spatial intensity and test how assumptions about arriving riders affect both. |
 | [16](chapters/16-the-multi-bernoulli-filter.md) | Multi-Bernoulli filtering | We give each candidate an existence probability and a location distribution. We compare the original and cardinality-balanced updates with exact Bayes. |
 | [17](chapters/17-the-delta-glmb-filter.md) | Labeled sets and association histories | We track which labels are present and which reports they generated. We use a later scan to revisit an earlier assignment. |
+| [18](chapters/18-the-labeled-multi-bernoulli-filter.md) | Labeled multi-Bernoulli filtering | We sum joint assignments to update each label. We examine which count and state probabilities survive the independent-label approximation. |
 
-**Looking ahead**, we will examine how the labeled multi-Bernoulli (LMB) filter summarizes competing histories with one existence probability and one state distribution per label.
+**Looking ahead**, we will examine how to represent riders who may be on the road before their first detection.
 
 The [optional reading](#optional-reading) includes study resources, a data association exercise, a guided paper discussion, and a reusable reading template.
 
 ## Reading path
 
-Select a diagram to open its PDF, or [compare the sixteen recursions from Chapters 2–17 in one PDF](assets/diagrams/tracking-filter-recursions.pdf).
+Select a diagram to open its PDF, or [compare the seventeen recursions from Chapters 2–18 in one PDF](assets/diagrams/tracking-filter-recursions.pdf).
 
 ### [Chapter 1 · Understanding the Tracking Problem](chapters/01-understanding-the-tracking-problem.md)
 
@@ -228,6 +229,18 @@ We derive how the δ-GLMB filter predicts label sets and updates competing assoc
 </p>
 
 [Run the MATLAB experiments](examples/ch17_glmb.m) · [Three experiment figures (PDF)](assets/ch17-glmb.pdf)
+
+### [Chapter 18 · The Labeled Multi-Bernoulli Filter](chapters/18-the-labeled-multi-bernoulli-filter.md)
+
+We derive the LMB prediction and show how a joint measurement update becomes one Bernoulli distribution per label. A hand calculation distinguishes the expected count from its distribution. MATLAB experiments trace the effects of this approximation through an empty scan and all 1,296 observation sequences in a four-scan model.
+
+<p align="center">
+  <a href="assets/diagrams/ch18-labeled-multi-bernoulli-filter.pdf">
+    <img src="assets/diagrams/ch18-labeled-multi-bernoulli-filter.png" width="65%" alt="LMB predicts labeled Bernoullis, scores exclusive assignments jointly, and sums over the resulting hypotheses to recover one marginal distribution per label.">
+  </a>
+</p>
+
+[Run the MATLAB experiments](examples/ch18_lmb.m) · [Three experiment figures (PDF)](assets/ch18-lmb.pdf)
 
 ## Optional reading
 

@@ -1,8 +1,9 @@
-function [joint, pmf, mass] = ch16_exact_two(previous, reports, model)
+function [joint, pmf, mass, logEvidence] = ch16_exact_two(previous, reports, model)
 %CH16_EXACT_TWO Exact cell Bayes reference for two potential riders without births.
 %   Row and column 1 denote absence. Higher indices denote occupied cells.
 %   Each rider survives and moves independently before the scan. Observations
 %   are bin counts. No rider identity or report source enters the likelihood.
+%   The optional fourth output is the log probability of the observed bin counts.
 
 arguments
     previous double {mustBeReal, mustBeFinite, mustBeNonnegative}
@@ -53,6 +54,9 @@ joint = predicted .* likelihood;
 evidence = sum(joint,'all');
 if evidence == 0
     error('ch16:ImpossibleScan','This scan has zero predictive probability.');
+end
+if nargout > 3
+    logEvidence = log(evidence) + scale - sum(model.clutter);
 end
 joint = joint / evidence;
 pmf = [joint(1,1); sum(joint(1,2:end))+sum(joint(2:end,1)); sum(joint(2:end,2:end),'all')];
