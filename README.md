@@ -21,14 +21,15 @@ We start with the tracking problem and then study filters in historical order. F
 | [14](chapters/14-the-gaussian-mixture-phd-filter.md) | Gaussian mixture PHD | We represent population intensity over continuous states and examine how merging components affects estimated counts and positions. |
 | [15](chapters/15-the-cardinalized-phd-filter.md) | Cardinalized PHD | We update the probability of each possible count alongside the spatial intensity and test how assumptions about arriving riders affect both. |
 | [16](chapters/16-the-multi-bernoulli-filter.md) | Multi-Bernoulli filtering | We give each candidate an existence probability and a location distribution. We compare the original and cardinality-balanced updates with exact Bayes. |
+| [17](chapters/17-the-delta-glmb-filter.md) | Labeled sets and association histories | We track which labels are present and which reports they generated. We use a later scan to revisit an earlier assignment. |
 
-**Looking ahead**, we will examine how a filter can carry a rider's identity across scans when several associations remain plausible.
+**Looking ahead**, we will examine how the labeled multi-Bernoulli (LMB) filter summarizes competing histories with one existence probability and one state distribution per label.
 
 The [optional reading](#optional-reading) includes study resources, a data association exercise, a guided paper discussion, and a reusable reading template.
 
 ## Reading path
 
-Select a diagram to open its PDF, or [compare the fifteen recursions from Chapters 2–16 in one PDF](assets/diagrams/tracking-filter-recursions.pdf).
+Select a diagram to open its PDF, or [compare the sixteen recursions from Chapters 2–17 in one PDF](assets/diagrams/tracking-filter-recursions.pdf).
 
 ### [Chapter 1 · Understanding the Tracking Problem](chapters/01-understanding-the-tracking-problem.md)
 
@@ -215,6 +216,18 @@ We derive the MeMBer and CBMeMBer updates for riders whose presence is uncertain
 </p>
 
 [Run the MATLAB experiments](examples/ch16_member.m) · [Three experiment figures (PDF)](assets/ch16-member.pdf)
+
+### [Chapter 17 · The Delta-GLMB Filter](chapters/17-the-delta-glmb-filter.md)
+
+We derive how the δ-GLMB filter predicts label sets and updates competing association histories. A two-scan calculation shows how a later observation can reverse an earlier assignment. MATLAB experiments measure how limiting the number of histories changes the joint probabilities of the riders' labeled states.
+
+<p align="center">
+  <a href="assets/diagrams/ch17-delta-glmb-filter.pdf">
+    <img src="assets/diagrams/ch17-delta-glmb-filter.png" width="65%" alt="Delta-GLMB predicts surviving and newborn labels, scores each exclusive assignment, and updates the global history weight and each conditional label state.">
+  </a>
+</p>
+
+[Run the MATLAB experiments](examples/ch17_glmb.m) · [Three experiment figures (PDF)](assets/ch17-glmb.pdf)
 
 ## Optional reading
 

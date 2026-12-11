@@ -142,4 +142,4 @@ The examples use base MATLAB. The [tests](../tests/test_ch16_member.m) check the
 
 **Next question.** If two riders cross, what would a filter need to keep a probability for each possible identity history?
 
-[Previous · The Cardinalized PHD Filter](15-the-cardinalized-phd-filter.md) · [Back to the guide](../README.md)
+[Previous · The Cardinalized PHD Filter](15-the-cardinalized-phd-filter.md) · [Next · The Delta-GLMB Filter](17-the-delta-glmb-filter.md) · [Back to the guide](../README.md)
