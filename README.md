@@ -25,14 +25,15 @@ We start with the tracking problem and then study filters in historical order. F
 | [18](chapters/18-the-labeled-multi-bernoulli-filter.md) | Labeled multi-Bernoulli filtering | We sum joint assignments to update each label. We examine which count and state probabilities survive the independent-label approximation. |
 | [19](chapters/19-the-poisson-multi-bernoulli-mixture-filter.md) | Undetected riders and first reports | We update the undetected Poisson population and weigh a report as an old-track detection, a first detection or clutter. |
 | [20](chapters/20-the-poisson-multi-bernoulli-filter.md) | Track-oriented Poisson multi-Bernoulli filtering | We keep each track marginal and measure how independence changes count and crossing probabilities. |
+| [21](chapters/21-the-trajectory-poisson-multi-bernoulli-mixture-filter.md) | Sets of trajectories | We estimate complete journeys and use later reports to infer when each rider was present. |
 
-**Looking ahead**, we will estimate the set of rider trajectories, including when each rider entered and which earlier positions belong to the same journey.
+**Looking ahead**, we will revisit a classic approach to maneuvering targets. The interacting multiple model (IMM) estimator lets a rider switch between motion models.
 
 The [optional reading](#optional-reading) includes study resources, a data association exercise, a guided paper discussion, and a reusable reading template.
 
 ## Reading path
 
-Select a diagram to open its PDF, or [compare the nineteen recursions from Chapters 2–20 in one PDF](assets/diagrams/tracking-filter-recursions.pdf).
+Select a diagram to open its PDF, or [compare the twenty recursions from Chapters 2–21 in one PDF](assets/diagrams/tracking-filter-recursions.pdf).
 
 ### [Chapter 1 · Understanding the Tracking Problem](chapters/01-understanding-the-tracking-problem.md)
 
@@ -267,6 +268,18 @@ We derive the track-oriented PMB update and show why it preserves the expected c
 </p>
 
 [Run the MATLAB experiments](examples/ch20_pmb.m) · [Three experiment figures (PDF)](assets/ch20-pmb.pdf)
+
+### [Chapter 21 · The Trajectory Poisson Multi-Bernoulli Mixture Filter](chapters/21-the-trajectory-poisson-multi-bernoulli-mixture-filter.md)
+
+We derive the trajectory PMBM filter for all journeys and for riders still present. We calculate how likely two riders are to have crossed and how a later report revises an earlier missed detection. MATLAB checks the full posterior against direct Bayes over 961 possible path pairs.
+
+<p align="center">
+  <a href="assets/diagrams/ch21-trajectory-poisson-multi-bernoulli-mixture-filter.pdf">
+    <img src="assets/diagrams/ch21-trajectory-poisson-multi-bernoulli-mixture-filter.png" width="65%" alt="Trajectory PMBM prediction preserves ended journeys and extends surviving ones. Each report updates complete paths through their current endpoints.">
+  </a>
+</p>
+
+[Run the MATLAB experiments](examples/ch21_trajectory_pmbm.m) · [Three experiment figures (PDF)](assets/ch21-trajectory-pmbm.pdf)
 
 ## Optional reading
 

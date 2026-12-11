@@ -156,4 +156,4 @@ The code uses base MATLAB and keeps the full cell distribution within each Berno
 
 **Next question.** If the quantity we want is each rider's whole journey, how do we define the state so that a single estimate includes a start time and a sequence of positions?
 
-[Previous · The Poisson Multi-Bernoulli Mixture Filter](19-the-poisson-multi-bernoulli-mixture-filter.md) · [Back to the guide](../README.md)
+[Previous · The Poisson Multi-Bernoulli Mixture Filter](19-the-poisson-multi-bernoulli-mixture-filter.md) · [Next · The Trajectory Poisson Multi-Bernoulli Mixture Filter](21-the-trajectory-poisson-multi-bernoulli-mixture-filter.md) · [Back to the guide](../README.md)
